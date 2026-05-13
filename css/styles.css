@@ -574,6 +574,27 @@ a:hover {
   display: none;
 }
 
+.hero__chat-bubble__icon-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.hero__chat-bubble__icon {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.hero__chat-bubble__label {
+  min-width: 0;
+}
+
 qf-cta-button {
   display: block;
   width: 100%;
@@ -937,7 +958,8 @@ qf-cta-button {
     font-family: var(--font-hero);
     font-weight: 500;
     font-size: 0.75rem;
-    line-height: 1.2;
+    line-height: normal;
+    white-space: nowrap;
     text-decoration: none;
     text-align: left;
   }
