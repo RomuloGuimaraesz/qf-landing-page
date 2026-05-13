@@ -324,7 +324,6 @@ a:hover {
   display: none;
 }
 
-/* Nav list + links: mobile-first defaults; desktop only changes layout (row, position). */
 .site-header__nav-list {
   list-style: none;
   margin: 0;
@@ -814,6 +813,12 @@ qf-cta-button {
   .site-header__nav-list {
     flex-direction: row;
     align-items: center;
+    gap: 2rem;
+  }
+
+  .site-header__nav-list a {
+    font-size: 0.875rem;
+    font-weight: 300;
   }
 
   .site-header__nav-item--lang {
