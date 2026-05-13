@@ -121,6 +121,7 @@ a:hover {
 .hero__chat-bubble:focus-visible,
 .how-it-works__chat-tab:focus-visible,
 .how-it-works__back-to-top:focus-visible,
+.how-it-works__footer-chat:focus-visible,
 .button--hero-cta:focus-visible {
   border-radius: var(--radius);
 }
@@ -844,7 +845,7 @@ qf-cta-button {
 .how-it-works__card-icon {
   position: absolute;
   right: -1.5rem;
-  top: 1.9375rem;
+  top: 0;
   z-index: 0;
   width: 8.25rem;
   height: auto;
@@ -858,11 +859,64 @@ qf-cta-button {
   height: auto;
 }
 
+.how-it-works__footer {
+  margin-top: 2.5rem;
+}
+
+.how-it-works__footer-chat {
+  display: none;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 1rem;
+  width: 14rem;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 2.6875rem 0.5rem 1rem;
+  border-radius: 1rem 1rem 0 0;
+  background: rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-family: var(--font-hero);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: normal;
+  white-space: nowrap;
+  text-decoration: none;
+  text-align: left;
+}
+
+.how-it-works__footer-chat:hover {
+  color: #fff;
+  filter: brightness(1.08);
+}
+
+.how-it-works__footer-chat__icon-wrap {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.how-it-works__footer-chat__icon {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.how-it-works__footer-chat__label {
+  min-width: 0;
+}
+
 .how-it-works__back-to-top {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 2.5rem;
+  margin-top: 0;
   padding: 0.5rem 1.25rem 0.5rem 0.4375rem;
   min-height: 4rem;
   border-radius: 4rem;
@@ -1067,7 +1121,85 @@ qf-cta-button {
   }
 
   .section--how-it-works .how-it-works__inner {
-    max-width: 42rem;
+    max-width: var(--hero-desktop-artboard);
+    margin-inline: auto;
+    padding-inline: var(--hero-desktop-pad-inline);
+  }
+
+  .how-it-works__eyebrow {
+    font-weight: 600;
+  }
+
+  .how-it-works__eyebrow-line {
+    display: inline;
+  }
+
+  .how-it-works__eyebrow-line:first-child::after {
+    content: " ";
+  }
+
+  .how-it-works__title {
+    margin-bottom: 3.5rem;
+    font-size: 4rem;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .how-it-works__title-line {
+    font-size: 4rem;
+    line-height: 1.05;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .how-it-works__steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .how-it-works__step .how-it-works__card {
+    max-width: none;
+    margin-inline: 0;
+    width: 100%;
+    min-height: 15rem;
+    padding: 1.9375rem 1.125rem 1.5rem 1.9375rem;
+  }
+
+  .how-it-works__step:first-child .how-it-works__card {
+    min-height: 15.25rem;
+  }
+
+  .how-it-works__badge {
+    margin-bottom: 2.25rem;
+  }
+
+  .how-it-works__card-copy {
+    max-width: 11rem;
+  }
+
+  .how-it-works__step:first-child .how-it-works__card-icon {
+    right: -1rem;
+    top: -0.25rem;
+  }
+
+  .how-it-works__step:nth-child(2) .how-it-works__card-icon {
+    right: -2rem;
+    top: -2rem;
+  }
+
+  .how-it-works__step:nth-child(3) .how-it-works__card-icon {
+    right: -1.25rem;
+    top: -3rem;
+  }
+
+  .how-it-works__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .how-it-works__footer-chat {
+    display: inline-flex;
   }
 
   .site-header {
