@@ -255,10 +255,9 @@
   }
 
   function initHowItWorksChatPin() {
-    var section = document.getElementById("how-it-works");
     var hero = document.querySelector(".hero");
-    var tab = section && section.querySelector(".how-it-works__chat-tab");
-    if (!section || !tab || !hero) {
+    var tab = document.getElementById("how-it-works-chat-tab");
+    if (!tab || !hero) {
       return;
     }
 
@@ -275,10 +274,10 @@
     }
 
     /**
-     * Show the fixed tab only after the hero has fully left the viewport
-     * (so it never overlaps the hero CTA) and while #how-it-works still
-     * intersects the viewport. IntersectionObserver alone is wrong on tall
-     * windows where the next section peeks in while the hero is still visible.
+     * Mobile: show the fixed tab only after the hero has fully left the
+     * viewport (never overlaps the hero CTA). Once past the hero, keep it
+     * visible for the rest of the page. Hide again if the user scrolls back
+     * up into the hero.
      */
     function evaluate() {
       if (isDesktopNav()) {
@@ -286,11 +285,8 @@
         return;
       }
       var hRect = hero.getBoundingClientRect();
-      var sRect = section.getBoundingClientRect();
-      var vh = window.innerHeight;
       var heroFullyGone = hRect.bottom <= 1;
-      var sectionInView = sRect.top < vh && sRect.bottom > 0;
-      setPinned(heroFullyGone && sectionInView);
+      setPinned(heroFullyGone);
     }
 
     function schedule() {
