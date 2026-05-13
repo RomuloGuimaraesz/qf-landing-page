@@ -103,6 +103,30 @@
         "Foi além do básico: explicou o porquê de cada indicador e sugeriu próximos passos práticos.",
       testimonialsSlide5Author: "Eduardo Santos",
       sectionFaq: "FAQ",
+      faqEyebrowLine1: "Saiba mais sobre",
+      faqEyebrowLine2: "o nosso trabalho",
+      faqTitle: "Dúvidas frequentes",
+      faq1Question: "Esse trabalho substitui consulta médica?",
+      faq1Answer:
+        "Não. A avaliação iridológica integrativa complementa o autocuidado e não substitui diagnóstico, tratamento ou acompanhamento médico. Em dúvidas de saúde, procure um profissional legalmente habilitado.",
+      faq2Question: "O que é avaliação iridológica integrativa?",
+      faq2Answer:
+        "É uma leitura não invasiva dos sinais observados na íris, cruzada com informações que você compartilha, para ajudar a mapear padrões que podem dialogar com hábitos e bem-estar — sempre com linguagem clara e sem promessas irreais.",
+      faq3Question: "Meus dados estão seguros?",
+      faq3Answer:
+        "Tratamos seus dados com cuidado, apenas no que for necessário para o atendimento e a elaboração do material, seguindo boas práticas de privacidade. Em contato direto podemos detalhar retenção e titularidade.",
+      faq4Question: "Quanto custa?",
+      faq4Answer:
+        "Os valores dependem do tipo de avaliação e do canal de atendimento. Envie uma mensagem na área de contato para receber informações atualizadas, sem compromisso.",
+      faq5Question: "Quanto tempo demora para o laudo?",
+      faq5Answer:
+        "O prazo varia conforme fila de análise e completude do material enviado. Na confirmação do pedido informamos uma estimativa realista para o seu caso.",
+      faq6Question: "Como enviar a foto da íris?",
+      faq6Answer:
+        "Orientamos iluminação e enquadramento para imagens nítidas. Você recebe instruções passo a passo após iniciar o fluxo no site ou por mensagem com a equipe.",
+      faq7Question: "Como funciona o atendimento?",
+      faq7Answer:
+        "Em geral: coleta de informações, envio das imagens, análise e entrega de um relatório personalizado, com canal para esclarecimentos dentro do combinado. O detalhe exato depende do pacote escolhido.",
       sectionLanguage: "Idioma",
       sectionContact: "Contato",
       contactIntro: "Envie uma mensagem para agendar sua avaliação.",
@@ -205,6 +229,30 @@
         "It went beyond the basics: each signal was explained and practical next steps were suggested.",
       testimonialsSlide5Author: "Eduardo Santos",
       sectionFaq: "FAQ",
+      faqEyebrowLine1: "Learn more about",
+      faqEyebrowLine2: "what we do",
+      faqTitle: "Frequently asked questions",
+      faq1Question: "Does this replace a medical appointment?",
+      faq1Answer:
+        "No. Integrative iridology assessment supports self-care and does not replace medical diagnosis, treatment, or follow-up. For health concerns, consult a licensed professional.",
+      faq2Question: "What is integrative iridology assessment?",
+      faq2Answer:
+        "It is a non-invasive review of iris signs, combined with information you share, to help map patterns that may relate to habits and well-being—always in clear language and without unrealistic promises.",
+      faq3Question: "Is my data safe?",
+      faq3Answer:
+        "We handle your data carefully, only as needed to deliver the service and materials, following sound privacy practices. In direct contact we can explain retention and ownership in more detail.",
+      faq4Question: "How much does it cost?",
+      faq4Answer:
+        "Pricing depends on the type of assessment and channel. Message us through the contact section for up-to-date information, with no obligation.",
+      faq5Question: "How long until I receive the report?",
+      faq5Answer:
+        "Timing depends on analysis queue and whether your materials are complete. When your request is confirmed, we share a realistic estimate for your case.",
+      faq6Question: "How do I send iris photos?",
+      faq6Answer:
+        "We guide lighting and framing for sharp images. You receive step-by-step instructions after you start the flow on the site or message the team.",
+      faq7Question: "How does the service work?",
+      faq7Answer:
+        "Typically: information intake, image submission, analysis, and delivery of a personalized report, with a channel for clarifications as agreed. Exact steps depend on the package you choose.",
       sectionLanguage: "Language",
       sectionContact: "Contact",
       contactIntro: "Send a message to schedule your assessment.",
@@ -308,6 +356,30 @@
         "Fue más allá de lo básico: explicó el porqué de cada indicador y sugirió pasos prácticos.",
       testimonialsSlide5Author: "Eduardo Santos",
       sectionFaq: "FAQ",
+      faqEyebrowLine1: "Sepa más sobre",
+      faqEyebrowLine2: "nuestro trabajo",
+      faqTitle: "Preguntas frecuentes",
+      faq1Question: "¿Este trabajo sustituye una consulta médica?",
+      faq1Answer:
+        "No. La evaluación iridológica integrativa complementa el autocuidado y no sustituye el diagnóstico, tratamiento o seguimiento médico. Ante dudas de salud, consulte a un profesional habilitado.",
+      faq2Question: "¿Qué es la evaluación iridológica integrativa?",
+      faq2Answer:
+        "Es una lectura no invasiva de los signos observados en el iris, cruzada con la información que usted comparte, para ayudar a mapear patrones que pueden dialogar con hábitos y bienestar—siempre con lenguaje claro y sin promesas irreales.",
+      faq3Question: "¿Mis datos están seguros?",
+      faq3Answer:
+        "Tratamos sus datos con cuidado, solo en lo necesario para la atención y la elaboración del material, siguiendo buenas prácticas de privacidad. En contacto directo podemos detallar retención y titularidad.",
+      faq4Question: "¿Cuánto cuesta?",
+      faq4Answer:
+        "Los valores dependen del tipo de evaluación y del canal de atención. Envíe un mensaje en la sección de contacto para recibir información actualizada, sin compromiso.",
+      faq5Question: "¿Cuánto tarda el informe?",
+      faq5Answer:
+        "El plazo varía según la cola de análisis y la completitud del material enviado. Al confirmar el pedido informamos una estimación realista para su caso.",
+      faq6Question: "¿Cómo enviar la foto del iris?",
+      faq6Answer:
+        "Orientamos iluminación y encuadre para imágenes nítidas. Recibirá las instrucciones paso a paso al iniciar el flujo en el sitio o por mensaje con el equipo.",
+      faq7Question: "¿Cómo funciona la atención?",
+      faq7Answer:
+        "En general: recopilación de información, envío de imágenes, análisis y entrega de un informe personalizado, con canal para aclaraciones según lo acordado. El detalle exacto depende del paquete elegido.",
       sectionLanguage: "Idioma",
       sectionContact: "Contacto",
       contactIntro: "Envía un mensaje para agendar tu evaluación.",
