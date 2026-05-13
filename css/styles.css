@@ -19,7 +19,7 @@
   --hero-social-from-header: 110px;
   --hero-headline-row-gap: 24px;
   --hero-headline-to-lede: 32px;
-  --hero-lede-to-cta: 48px;
+  --hero-lede-to-cta: 56px;
   --hero-chip-to-headline: 2.5rem;
   --space-xs: 0.5rem;
   --space-sm: 0.75rem;
@@ -163,7 +163,7 @@ a:hover {
 .site-header__menu-btn {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: end;
   width: 2.5rem;
   height: 2.5rem;
   padding: 0;
