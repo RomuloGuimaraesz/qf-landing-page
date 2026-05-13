@@ -961,14 +961,16 @@ qf-cta-button {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: #fff;
 }
 
 .how-it-works__chat-tab-icon {
   display: block;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 10px;
+  height: 10px;
 }
 
 .how-it-works__chat-tab-label {
