@@ -256,29 +256,35 @@
 
   function initMobileTherapistChatTab() {
     var tab = document.getElementById("mobile-therapist-chat-tab");
-    var hero = document.querySelector(".hero");
-    if (!tab || !hero) {
+    var section = document.getElementById("how-it-works");
+    if (!tab || !section) {
       return;
     }
 
     var ticking = false;
 
-    function isPastHeroFold() {
-      return (
-        window.scrollY + window.innerHeight > hero.offsetTop + hero.offsetHeight
-      );
-    }
-
+    /**
+     * Mobile only: show the fixed tab only once #how-it-works intersects the
+     * viewport (user scrolled into the section) or has been scrolled past.
+     * Hidden while the section is still entirely below the fold so it never
+     * covers the hero CTA.
+     */
     function update() {
       if (isDesktopNav()) {
         tab.removeAttribute("hidden");
         return;
       }
-      if (isPastHeroFold()) {
-        tab.removeAttribute("hidden");
-      } else {
+      var rect = section.getBoundingClientRect();
+      var vh = window.innerHeight;
+      if (rect.top >= vh) {
         tab.setAttribute("hidden", "");
+        return;
       }
+      if (rect.bottom <= 0) {
+        tab.removeAttribute("hidden");
+        return;
+      }
+      tab.removeAttribute("hidden");
     }
 
     function onScrollOrResize() {
