@@ -1109,10 +1109,6 @@ qf-cta-button {
   margin-top: 0.5rem;
 }
 
-.faq__back-to-top {
-  margin-top: 2rem;
-}
-
 .how-it-works {
   position: relative;
 }
@@ -1668,8 +1664,10 @@ qf-cta-button {
     line-height: 1.5;
   }
 
-  .section--faq .faq__back-to-top {
+  .section--faq .testimonials__back-to-top {
     grid-column: 1 / -1;
+    justify-self: start;
+    align-self: start;
     margin-top: 2.5rem;
   }
 
