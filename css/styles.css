@@ -6,6 +6,7 @@
   --color-accent: #2563eb;
   --color-accent-hover: #1d4ed8;
   --color-border: #e5e5e5;
+  --focus-ring: #111827;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --space-xs: 0.5rem;
   --space-sm: 0.75rem;
@@ -36,6 +37,10 @@ body {
   background: var(--color-bg);
 }
 
+main:focus {
+  outline: none;
+}
+
 a {
   color: var(--color-accent);
   text-decoration-thickness: 1px;
@@ -44,6 +49,47 @@ a {
 
 a:hover {
   color: var(--color-accent-hover);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-md);
+  top: var(--space-md);
+  z-index: 999;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid var(--focus-ring);
+  transform: translateY(-150%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.button:focus-visible,
+.nav__list a:focus-visible,
+.logo:focus-visible {
+  border-radius: var(--radius);
 }
 
 .container {
@@ -206,5 +252,15 @@ a:hover {
   .feature-list {
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skip-link {
+    transition: none;
   }
 }
