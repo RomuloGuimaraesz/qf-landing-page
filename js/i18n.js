@@ -164,6 +164,140 @@
     return interpolate(str, vars);
   }
 
+  function absolutePageUrlForLocale(localeCode) {
+    try {
+      var u = new URL(window.location.href);
+      u.hash = "";
+      if (!isSupported(localeCode)) {
+        localeCode = DEFAULT_LOCALE;
+      }
+      if (localeCode === DEFAULT_LOCALE) {
+        u.searchParams.delete("lang");
+      } else {
+        u.searchParams.set("lang", localeCode);
+      }
+      return u.href;
+    } catch (e) {
+      return window.location.href.split("#")[0];
+    }
+  }
+
+  function currentCanonicalHref() {
+    return absolutePageUrlForLocale(getLocale());
+  }
+
+  function ogLocaleFor(localeCode) {
+    if (localeCode === "pt-BR") {
+      return "pt_BR";
+    }
+    if (localeCode === "en") {
+      return "en_US";
+    }
+    if (localeCode === "es") {
+      return "es_ES";
+    }
+    return "pt_BR";
+  }
+
+  function ensureMetaProperty(property, content) {
+    var el = document.head.querySelector(
+      'meta[property="' + property + '"]'
+    );
+    if (!el) {
+      el = document.createElement("meta");
+      el.setAttribute("property", property);
+      document.head.appendChild(el);
+    }
+    el.setAttribute("content", content);
+  }
+
+  function ensureMetaName(name, content) {
+    var el = document.head.querySelector('meta[name="' + name + '"]');
+    if (!el) {
+      el = document.createElement("meta");
+      el.setAttribute("name", name);
+      document.head.appendChild(el);
+    }
+    el.setAttribute("content", content);
+  }
+
+  function applySeoHead() {
+    var loc = getLocale();
+    var canon = currentCanonicalHref();
+
+    var linkCanon = document.getElementById("seo-canonical");
+    if (linkCanon) {
+      linkCanon.setAttribute("href", canon);
+    }
+
+    Array.prototype.forEach.call(
+      document.querySelectorAll("link[data-seo-hreflang]"),
+      function (lnk) {
+        lnk.parentNode.removeChild(lnk);
+      }
+    );
+
+    function addHreflang(hreflangCode, href) {
+      var link = document.createElement("link");
+      link.setAttribute("rel", "alternate");
+      link.setAttribute("hreflang", hreflangCode);
+      link.setAttribute("href", href);
+      link.setAttribute("data-seo-hreflang", "");
+      document.head.appendChild(link);
+    }
+
+    addHreflang("pt-BR", absolutePageUrlForLocale("pt-BR"));
+    addHreflang("en", absolutePageUrlForLocale("en"));
+    addHreflang("es", absolutePageUrlForLocale("es"));
+    addHreflang("x-default", absolutePageUrlForLocale(DEFAULT_LOCALE));
+
+    ensureMetaProperty("og:title", t("metaTitle"));
+    ensureMetaProperty("og:description", t("metaDescription"));
+    ensureMetaProperty("og:url", canon);
+    ensureMetaProperty("og:type", "website");
+    ensureMetaProperty("og:locale", ogLocaleFor(loc));
+
+    Array.prototype.forEach.call(
+      document.head.querySelectorAll('meta[property="og:locale:alternate"]'),
+      function (m) {
+        m.parentNode.removeChild(m);
+      }
+    );
+    SUPPORTED_LOCALES.forEach(function (code) {
+      if (code === loc) {
+        return;
+      }
+      var altEl = document.createElement("meta");
+      altEl.setAttribute("property", "og:locale:alternate");
+      altEl.setAttribute("content", ogLocaleFor(code));
+      document.head.appendChild(altEl);
+    });
+
+    ensureMetaName("twitter:card", "summary");
+    ensureMetaName("twitter:title", t("metaTitle"));
+    ensureMetaName("twitter:description", t("metaDescription"));
+
+    var ld = document.getElementById("seo-jsonld");
+    if (ld) {
+      var siteUrl = absolutePageUrlForLocale(DEFAULT_LOCALE);
+      ld.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            name: "Quântica Funcional",
+            url: siteUrl,
+          },
+          {
+            "@type": "WebSite",
+            name: "Quântica Funcional",
+            url: siteUrl,
+          },
+        ],
+      });
+    }
+  }
+
   function applyDocumentStrings() {
     var queryLang = localeFromQuery();
     if (queryLang) {
@@ -179,6 +313,8 @@
     if (metaDesc) {
       metaDesc.setAttribute("content", t("metaDescription"));
     }
+
+    applySeoHead();
 
     var year = String(new Date().getFullYear());
 
@@ -224,5 +360,7 @@
     setLocale: setLocale,
     t: t,
     applyDocumentStrings: applyDocumentStrings,
+    absolutePageUrlForLocale: absolutePageUrlForLocale,
+    currentCanonicalHref: currentCanonicalHref,
   };
 })();
