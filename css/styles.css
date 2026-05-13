@@ -907,12 +907,22 @@ qf-cta-button {
   right: 0;
   bottom: 4rem;
   z-index: 950;
-  display: block;
-  width: 0;
-  height: 0;
+  box-sizing: border-box;
+  display: flex;
+  width: 2.75rem;
+  height: 13.3125rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
   overflow: visible;
   color: #fff;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.how-it-works__chat-tab[hidden] {
+  display: none !important;
 }
 
 .how-it-works__chat-tab:hover {
@@ -921,12 +931,11 @@ qf-cta-button {
 }
 
 .how-it-works__chat-tab-inner {
-  position: absolute;
-  right: 0;
-  bottom: 0;
+  position: relative;
   display: flex;
   width: 13.3125rem;
   height: 2.75rem;
+  flex-shrink: 0;
   align-items: center;
   gap: 1rem;
   padding: 0.5rem 1.5rem 0.5rem 1rem;
@@ -936,7 +945,7 @@ qf-cta-button {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   transform: rotate(-90deg);
-  transform-origin: bottom right;
+  transform-origin: center center;
   font-family: var(--font-hero);
   font-weight: 500;
   font-size: 0.75rem;
@@ -1053,7 +1062,7 @@ qf-cta-button {
   }
 
   .how-it-works__chat-tab {
-    display: none;
+    display: none !important;
   }
 
   .section--how-it-works .how-it-works__inner {

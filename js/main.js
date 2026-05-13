@@ -254,10 +254,56 @@
     });
   }
 
+  function initMobileTherapistChatTab() {
+    var tab = document.getElementById("mobile-therapist-chat-tab");
+    var hero = document.querySelector(".hero");
+    if (!tab || !hero) {
+      return;
+    }
+
+    var ticking = false;
+
+    function isPastHeroFold() {
+      return (
+        window.scrollY + window.innerHeight > hero.offsetTop + hero.offsetHeight
+      );
+    }
+
+    function update() {
+      if (isDesktopNav()) {
+        tab.removeAttribute("hidden");
+        return;
+      }
+      if (isPastHeroFold()) {
+        tab.removeAttribute("hidden");
+      } else {
+        tab.setAttribute("hidden", "");
+      }
+    }
+
+    function onScrollOrResize() {
+      if (ticking) {
+        return;
+      }
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        update();
+      });
+    }
+
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize);
+    window.addEventListener("orientationchange", onScrollOrResize);
+    window.addEventListener("load", onScrollOrResize);
+    update();
+  }
+
   function init() {
     initLocaleUi();
     initNavDrawer();
     initLangMenu();
+    initMobileTherapistChatTab();
   }
 
   if (document.readyState === "loading") {
