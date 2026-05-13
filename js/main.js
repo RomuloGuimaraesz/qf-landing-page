@@ -254,6 +254,140 @@
     });
   }
 
+  function prefersReducedMotion() {
+    return (
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  function updateTestimonialDotAriaLabels(dots) {
+    if (!window.i18n) {
+      return;
+    }
+    var total = dots.length;
+    Array.prototype.forEach.call(dots, function (btn, i) {
+      btn.setAttribute(
+        "aria-label",
+        window.i18n.t("testimonialsDotAria", {
+          n: String(i + 1),
+          total: String(total),
+        })
+      );
+    });
+  }
+
+  function initTestimonialsCarousel() {
+    var track = document.getElementById("testimonials-track");
+    var dotsWrap = document.querySelector(".testimonials__dots");
+    if (!track || !dotsWrap) {
+      return;
+    }
+
+    var slides = track.querySelectorAll(".testimonials__slide");
+    var dots = dotsWrap.querySelectorAll(".testimonials__dot");
+    if (!slides.length || !dots.length || slides.length !== dots.length) {
+      return;
+    }
+
+    function setActive(index) {
+      var i = Math.max(0, Math.min(index, slides.length - 1));
+      Array.prototype.forEach.call(slides, function (slide, j) {
+        slide.setAttribute("aria-hidden", j === i ? "false" : "true");
+      });
+      Array.prototype.forEach.call(dots, function (btn, j) {
+        var on = j === i;
+        btn.setAttribute("aria-current", on ? "true" : "false");
+        btn.classList.toggle("testimonials__dot--active", on);
+      });
+    }
+
+    function clearSlideAriaHidden() {
+      Array.prototype.forEach.call(slides, function (slide) {
+        slide.removeAttribute("aria-hidden");
+      });
+    }
+
+    function activeIndexFromScroll() {
+      var trackRect = track.getBoundingClientRect();
+      var mid = trackRect.left + trackRect.width * 0.5;
+      var best = 0;
+      var bestDist = Infinity;
+      Array.prototype.forEach.call(slides, function (slide, j) {
+        var r = slide.getBoundingClientRect();
+        var c = r.left + r.width * 0.5;
+        var dist = Math.abs(c - mid);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = j;
+        }
+      });
+      return best;
+    }
+
+    var scrollTicking = false;
+
+    function onScroll() {
+      if (isDesktopNav()) {
+        return;
+      }
+      if (scrollTicking) {
+        return;
+      }
+      scrollTicking = true;
+      window.requestAnimationFrame(function () {
+        scrollTicking = false;
+        setActive(activeIndexFromScroll());
+      });
+    }
+
+    function scrollToIndex(i) {
+      var slide = slides[i];
+      if (!slide) {
+        return;
+      }
+      slide.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        inline: "nearest",
+        block: "nearest",
+      });
+      setActive(i);
+    }
+
+    function syncForViewport() {
+      updateTestimonialDotAriaLabels(dots);
+      if (isDesktopNav()) {
+        clearSlideAriaHidden();
+        Array.prototype.forEach.call(dots, function (btn) {
+          btn.setAttribute("aria-current", "false");
+          btn.classList.remove("testimonials__dot--active");
+        });
+        return;
+      }
+      setActive(activeIndexFromScroll());
+    }
+
+    Array.prototype.forEach.call(dots, function (btn) {
+      btn.addEventListener("click", function () {
+        if (isDesktopNav()) {
+          return;
+        }
+        var idx = parseInt(btn.getAttribute("data-testimonials-goto"), 10);
+        if (isNaN(idx)) {
+          return;
+        }
+        scrollToIndex(idx);
+      });
+    });
+
+    track.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", syncForViewport);
+    document.addEventListener("qf:i18n-applied", function () {
+      updateTestimonialDotAriaLabels(dots);
+    });
+    syncForViewport();
+  }
+
   function initHowItWorksChatPin() {
     var hero = document.querySelector(".hero");
     var tab = document.getElementById("how-it-works-chat-tab");
@@ -312,6 +446,7 @@
     initNavDrawer();
     initLangMenu();
     initHowItWorksChatPin();
+    initTestimonialsCarousel();
   }
 
   if (document.readyState === "loading") {

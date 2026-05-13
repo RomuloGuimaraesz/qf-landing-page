@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
@@ -463,9 +463,279 @@
         </div>
       </section>
 
-      <section id="testimonials" class="section" aria-labelledby="testimonials-title">
-        <div class="container">
-          <h2 id="testimonials-title" data-i18n="sectionTestimonials">Depoimentos</h2>
+      <section id="testimonials" class="section section--testimonials" aria-labelledby="testimonials-title">
+        <div class="testimonials">
+          <div class="testimonials__inner">
+            <span class="sr-only" data-i18n="sectionTestimonials">Depoimentos</span>
+            <p class="testimonials__eyebrow">
+              <span class="testimonials__eyebrow-line" data-i18n="testimonialsEyebrowLine1"
+                >O que os clientes</span
+              >
+              <span class="testimonials__eyebrow-line" data-i18n="testimonialsEyebrowLine2"
+                >dizem sobre o nosso trabalho</span
+              >
+            </p>
+            <div class="testimonials__intro">
+              <h2 id="testimonials-title" class="testimonials__title">
+                <span class="testimonials__title-line" data-i18n="testimonialsTitleLine1">Atendimento</span>
+                <span class="testimonials__title-line" data-i18n="testimonialsTitleLine2">humanizado e</span>
+                <span class="testimonials__title-line" data-i18n="testimonialsTitleLine3">compromisso com</span>
+                <span class="testimonials__title-line" data-i18n="testimonialsTitleLine4">resultados</span>
+              </h2>
+              <a
+                class="testimonials__view-all"
+                href="https://www.google.com/search?sca_esv=39f50cfd4d7ec138&sxsrf=ANbL-n4qVSh808bCc7TI_oagC3rnaqV2Dw:1778002402681&kgmid=/g/11n415mv82&q=Qu%C3%A2ntica+Funcional&shem=epsd1,ptotplc,rimspwouoe&shndl=30&source=sh/x/loc/uni/m1/1&kgs=616e0cbd0243a458&utm_source=epsd1,ptotplc,rimspwouoe,sh/x/loc/uni/m1/1#lrd=0x94ce45862d247949:0xd3a2b6f455b84b3a,1,,,,"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n-aria-label="googleReviewsAriaLabel"
+              >
+                <span data-i18n="testimonialsViewAll">Ver todos</span>
+                <span class="sr-only" data-i18n="googleReviewsSrOnly">(abre em nova aba)</span>
+              </a>
+            </div>
+
+            <div
+              id="testimonials-carousel"
+              class="testimonials__carousel"
+              role="region"
+              data-i18n-aria-label="testimonialsCarouselAriaLabel"
+            >
+              <div id="testimonials-track" class="testimonials__track">
+                <article
+                  class="testimonials__slide"
+                  id="testimonials-slide-0"
+                  aria-labelledby="testimonials-slide-0-quote"
+                >
+                  <div class="testimonials__card-outer">
+                    <div class="testimonials__card-inner">
+                      <img
+                        class="testimonials__stars"
+                        src="assets/images/hero-stars.svg"
+                        width="64"
+                        height="12"
+                        alt=""
+                        decoding="async"
+                      />
+                      <blockquote class="testimonials__blockquote">
+                        <p id="testimonials-slide-0-quote" class="testimonials__quote" data-i18n="testimonialsSlide1Quote">
+                          “Prevenção e bem-estar com acompanhamento profissional”
+                        </p>
+                      </blockquote>
+                      <p class="testimonials__body" data-i18n="testimonialsSlide1Body">
+                        Ele identifica padrões comportamentais, predisposições e hábitos que impactam meu corpo,
+                        ajudando a orientar um estilo de vida mais saudável
+                      </p>
+                      <footer class="testimonials__card-footer">
+                        <img
+                          class="testimonials__avatar"
+                          src="assets/images/testimonial-avatar-1.png"
+                          width="40"
+                          height="40"
+                          alt=""
+                          decoding="async"
+                        />
+                        <p class="testimonials__author" data-i18n="testimonialsSlide1Author">Julia Rocha</p>
+                      </footer>
+                    </div>
+                  </div>
+                </article>
+                <article
+                  class="testimonials__slide"
+                  id="testimonials-slide-1"
+                  aria-labelledby="testimonials-slide-1-quote"
+                  aria-hidden="true"
+                >
+                  <div class="testimonials__card-outer">
+                    <div class="testimonials__card-inner">
+                      <img
+                        class="testimonials__stars"
+                        src="assets/images/hero-stars.svg"
+                        width="64"
+                        height="12"
+                        alt=""
+                        decoding="async"
+                      />
+                      <blockquote class="testimonials__blockquote">
+                        <p id="testimonials-slide-1-quote" class="testimonials__quote" data-i18n="testimonialsSlide2Quote">
+                          “Clareza no meu processo de autocuidado”
+                        </p>
+                      </blockquote>
+                      <p class="testimonials__body" data-i18n="testimonialsSlide2Body">
+                        O relatório organizou informações que eu já sentia de forma difusa. Hoje consigo priorizar
+                        hábitos com mais consciência.
+                      </p>
+                      <footer class="testimonials__card-footer">
+                        <img
+                          class="testimonials__avatar"
+                          src="assets/images/testimonial-avatar-1.png"
+                          width="40"
+                          height="40"
+                          alt=""
+                          decoding="async"
+                        />
+                        <p class="testimonials__author" data-i18n="testimonialsSlide2Author">Marina Alves</p>
+                      </footer>
+                    </div>
+                  </div>
+                </article>
+                <article
+                  class="testimonials__slide"
+                  id="testimonials-slide-2"
+                  aria-labelledby="testimonials-slide-2-quote"
+                  aria-hidden="true"
+                >
+                  <div class="testimonials__card-outer">
+                    <div class="testimonials__card-inner">
+                      <img
+                        class="testimonials__stars"
+                        src="assets/images/hero-stars.svg"
+                        width="64"
+                        height="12"
+                        alt=""
+                        decoding="async"
+                      />
+                      <blockquote class="testimonials__blockquote">
+                        <p id="testimonials-slide-2-quote" class="testimonials__quote" data-i18n="testimonialsSlide3Quote">
+                          “Acolhimento e método juntos”
+                        </p>
+                      </blockquote>
+                      <p class="testimonials__body" data-i18n="testimonialsSlide3Body">
+                        Desde o primeiro contato senti escuta genuína. A análise trouxe um mapa claro sem promessas
+                        irreais.
+                      </p>
+                      <footer class="testimonials__card-footer">
+                        <img
+                          class="testimonials__avatar"
+                          src="assets/images/testimonial-avatar-1.png"
+                          width="40"
+                          height="40"
+                          alt=""
+                          decoding="async"
+                        />
+                        <p class="testimonials__author" data-i18n="testimonialsSlide3Author">Ricardo Mendes</p>
+                      </footer>
+                    </div>
+                  </div>
+                </article>
+                <article
+                  class="testimonials__slide"
+                  id="testimonials-slide-3"
+                  aria-labelledby="testimonials-slide-3-quote"
+                  aria-hidden="true"
+                >
+                  <div class="testimonials__card-outer">
+                    <div class="testimonials__card-inner">
+                      <img
+                        class="testimonials__stars"
+                        src="assets/images/hero-stars.svg"
+                        width="64"
+                        height="12"
+                        alt=""
+                        decoding="async"
+                      />
+                      <blockquote class="testimonials__blockquote">
+                        <p id="testimonials-slide-3-quote" class="testimonials__quote" data-i18n="testimonialsSlide4Quote">
+                          “Uma leitura integrativa que faz sentido”
+                        </p>
+                      </blockquote>
+                      <p class="testimonials__body" data-i18n="testimonialsSlide4Body">
+                        Conecta corpo, emoções e rotina. Uso as orientações no dia a dia com mais leveza.
+                      </p>
+                      <footer class="testimonials__card-footer">
+                        <img
+                          class="testimonials__avatar"
+                          src="assets/images/testimonial-avatar-1.png"
+                          width="40"
+                          height="40"
+                          alt=""
+                          decoding="async"
+                        />
+                        <p class="testimonials__author" data-i18n="testimonialsSlide4Author">Patrícia Nogueira</p>
+                      </footer>
+                    </div>
+                  </div>
+                </article>
+                <article
+                  class="testimonials__slide"
+                  id="testimonials-slide-4"
+                  aria-labelledby="testimonials-slide-4-quote"
+                  aria-hidden="true"
+                >
+                  <div class="testimonials__card-outer">
+                    <div class="testimonials__card-inner">
+                      <img
+                        class="testimonials__stars"
+                        src="assets/images/hero-stars.svg"
+                        width="64"
+                        height="12"
+                        alt=""
+                        decoding="async"
+                      />
+                      <blockquote class="testimonials__blockquote">
+                        <p id="testimonials-slide-4-quote" class="testimonials__quote" data-i18n="testimonialsSlide5Quote">
+                          “Recomendo para quem busca profundidade”
+                        </p>
+                      </blockquote>
+                      <p class="testimonials__body" data-i18n="testimonialsSlide5Body">
+                        Foi além do básico: explicou o porquê de cada indicador e sugeriu próximos passos práticos.
+                      </p>
+                      <footer class="testimonials__card-footer">
+                        <img
+                          class="testimonials__avatar"
+                          src="assets/images/testimonial-avatar-1.png"
+                          width="40"
+                          height="40"
+                          alt=""
+                          decoding="async"
+                        />
+                        <p class="testimonials__author" data-i18n="testimonialsSlide5Author">Eduardo Santos</p>
+                      </footer>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="testimonials__dots" role="group" data-i18n-aria-label="testimonialsDotsAriaLabel">
+              <button
+                type="button"
+                class="testimonials__dot testimonials__dot--active"
+                data-testimonials-goto="0"
+                aria-current="true"
+              ></button>
+              <button type="button" class="testimonials__dot" data-testimonials-goto="1" aria-current="false"></button>
+              <button type="button" class="testimonials__dot" data-testimonials-goto="2" aria-current="false"></button>
+              <button type="button" class="testimonials__dot" data-testimonials-goto="3" aria-current="false"></button>
+              <button type="button" class="testimonials__dot" data-testimonials-goto="4" aria-current="false"></button>
+            </div>
+
+            <a
+              class="testimonials__back-to-top how-it-works__back-to-top"
+              href="#main"
+              data-i18n-aria-label="howItWorksBackToTopAria"
+            >
+              <span class="how-it-works__back-to-top-icon" aria-hidden="true">
+                <svg
+                  class="how-it-works__back-to-top-svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  focusable="false"
+                >
+                  <path
+                    d="M6 14L12 8L18 14"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <span data-i18n="howItWorksBackToTop">Topo</span>
+            </a>
+          </div>
         </div>
       </section>
 
