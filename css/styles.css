@@ -406,13 +406,11 @@ a:hover {
 
 .button--hero-cta {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
   max-width: none;
   min-height: 4rem;
-  padding: 0.5rem 3.5rem 0.5rem 1.25rem;
+  padding: 0;
   border-radius: 4rem;
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: linear-gradient(92deg, var(--hero-blue) 0%, var(--hero-blue-dark) 100%);
@@ -424,6 +422,9 @@ a:hover {
   color: #fff;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
   text-decoration: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .button--hero-cta:hover {
@@ -433,25 +434,34 @@ a:hover {
 
 .button--hero-cta:focus-visible {
   outline-color: #fff;
+  border-radius: 4rem;
 }
 
 .button--hero-cta__label {
-  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   box-sizing: border-box;
-  width: 100%;
+  padding: 0.5rem 3.5rem 0.5rem 1.25rem;
   text-align: center;
+  pointer-events: none;
 }
 
 .button--hero-cta__icon {
   position: absolute;
   right: 0.4375rem;
   top: 50%;
+  z-index: 1;
   transform: translateY(-50%);
   display: flex;
   width: 3rem;
   height: 3rem;
   align-items: center;
   justify-content: center;
+  pointer-events: none;
 }
 
 .button--hero-cta__icon img {
