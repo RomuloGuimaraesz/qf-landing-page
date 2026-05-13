@@ -1,0 +1,20 @@
+---
+description: i18n and SEO for index, i18n.js, main.js
+globs: index.html,js/i18n.js,js/main.js
+alwaysApply: false
+---
+
+# i18n
+
+- Supported locales: **pt-BR (default)**, **en**, **es**; catalog and helpers live in `js/i18n.js`.
+- User-facing copy for all locales should stay in the **locale object**; keep `document.documentElement.lang` in sync with the active locale.
+- Avoid duplicating long strings in HTML and JS without using the catalog.
+
+# SEO / SERP
+
+- Keep **one** logical title and description per language; **no** duplicate `meta` tags for the same `name` / `property`.
+- **Canonical** and **hreflang** must match URL strategy (default **pt-BR** without `lang` in the query; `?lang=en` / `?lang=es` for other locales).
+- **Open Graph** and **Twitter Card**: keep `og:title`, `og:description`, `og:url`, `og:type`, `og:locale` (and alternates) consistent; mirror key fields on Twitter.
+- **Do not** add `og:image` / `twitter:image` until a **stable absolute** image URL exists (avoid broken social previews).
+- **JSON-LD** (Organization / WebSite): keep claims factual; avoid medical/health claims (YMYL) in structured data.
+- **No** keyword stuffing or hidden text for SEO; snippet copy should match visible page content.

@@ -1,0 +1,13 @@
+---
+description: Basic accessibility for HTML/CSS/JS
+globs: "**/*.{html,css,js}"
+alwaysApply: false
+---
+
+# Accessibility (baseline)
+
+- **Keyboard**: full page navigable with Tab / Shift+Tab; visible **`:focus-visible`** on interactive elements.
+- **Skip link** to main content where a header/navigation exists.
+- **Semantic structure**: use `header`, `main`, `nav`, `section`, `footer`; section titles wired with `aria-labelledby` / matching `id` on headings.
+- **External / new tab links**: `rel="noopener noreferrer"`; tell users when a link opens a new tab (`aria-label` and/or visible text, e.g. screen-reader-only span).
+- **Motion**: respect `prefers-reduced-motion` (e.g. avoid forced smooth scroll for users who prefer reduced motion).

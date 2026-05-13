@@ -1,0 +1,11 @@
+# Quântica Funcional — landing (Cursor)
+
+This project uses **`.cursor/rules/*.mdc`** for detailed rules. Summary:
+
+- **Stack**: vanilla HTML, CSS, JS; mobile-first; few requests, small assets, `defer` on scripts.
+- **Hosting**: GitHub Pages from **main**, site root = repo root.
+- **Git**: atomic commits; **Conventional Commits in English** with **required scope**: `type(scope): description` (e.g. `feat(landing): ...`, `fix(a11y): ...`, `chore(repo): ...`).
+- **A11y**: keyboard, `:focus-visible`, skip link, semantic landmarks, safe external links, `prefers-reduced-motion` where relevant.
+- **i18n**: `pt-BR` (default), `en`, `es` in `js/i18n.js`; keep `lang` and copy aligned.
+- **SEO**: canonical + hreflang; OG/Twitter; no `og:image` until a stable absolute URL; no duplicate meta; no keyword stuffing.
+- **Plans**: do not edit `.cursor/plans/` unless the user requests it.

@@ -1,0 +1,32 @@
+---
+description: QF landing — stack, performance, Git, deploy
+alwaysApply: true
+---
+
+# Quântica Funcional — core
+
+## Stack
+
+- **Vanilla** HTML, CSS, and JavaScript only (no bundler/framework unless explicitly agreed).
+- **Mobile-first** CSS; add larger breakpoints with `min-width` as needed.
+- **Performance**: few HTTP requests; small assets; use `defer` for non-critical scripts; avoid heavy web fonts unless justified.
+
+## Deploy
+
+- **GitHub Pages**: deploy from branch **main**, site from **repository root** (where `index.html` lives).
+
+## Git
+
+- **Atomic commits** (one logical change per commit).
+- **Conventional Commits** in **English**: `type(scope): description`.
+- **Scope is required** for every commit. Use a short, stable scope, e.g. `landing`, `repo`, `i18n`, `seo`, `a11y`, `docs`, `ci`.
+
+Examples:
+
+- `feat(landing): add contact section`
+- `fix(a11y): correct focus order in header`
+- `chore(repo): add Cursor project rules`
+
+## Project files
+
+- Do not edit files under `.cursor/plans/` unless the user asks to change those plans.
