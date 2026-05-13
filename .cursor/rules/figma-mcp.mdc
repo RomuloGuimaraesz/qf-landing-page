@@ -1,0 +1,12 @@
+---
+description: Figma MCP — assets and vanilla HTML/CSS mapping
+alwaysApply: true
+---
+
+# Figma MCP
+
+When using Figma MCP tools in this repo:
+
+- The Figma MCP server may return image and SVG assets (including localhost URLs for session assets). Use those sources directly when provided.
+- Do not add new icon packages for assets already supplied by the MCP payload; do not use placeholders when a real asset URL is included.
+- Translate default MCP/code hints (often React-oriented) into semantic HTML, mobile-first CSS in `css/styles.css`, and deferred JS consistent with the existing site.
