@@ -244,6 +244,32 @@ a:hover {
   color: var(--color-text-muted);
 }
 
+.lang-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.lang-switcher__btn {
+  font: inherit;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.lang-switcher__btn:hover {
+  border-color: var(--color-text-muted);
+}
+
+.lang-switcher__btn[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: #eff6ff;
+}
+
 @media (min-width: 40rem) {
   .container {
     padding-inline: var(--space-xl);

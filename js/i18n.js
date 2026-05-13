@@ -164,6 +164,58 @@
     return interpolate(str, vars);
   }
 
+  function applyDocumentStrings() {
+    var queryLang = localeFromQuery();
+    if (queryLang) {
+      setLocale(queryLang);
+    }
+
+    var loc = getLocale();
+    document.documentElement.setAttribute("lang", loc);
+
+    document.title = t("metaTitle");
+
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute("content", t("metaDescription"));
+    }
+
+    var year = String(new Date().getFullYear());
+
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-i18n]"),
+      function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (!key) {
+          return;
+        }
+        if (key === "footerCopyright") {
+          el.textContent = t(key, { year: year });
+        } else {
+          el.textContent = t(key);
+        }
+      }
+    );
+
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-i18n-aria-label]"),
+      function (el) {
+        var key = el.getAttribute("data-i18n-aria-label");
+        if (key) {
+          el.setAttribute("aria-label", t(key));
+        }
+      }
+    );
+
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-set-locale]"),
+      function (btn) {
+        var code = btn.getAttribute("data-set-locale");
+        btn.setAttribute("aria-pressed", code === loc ? "true" : "false");
+      }
+    );
+  }
+
   window.i18n = {
     LOCALES: LOCALES,
     DEFAULT_LOCALE: DEFAULT_LOCALE,
@@ -171,5 +223,6 @@
     getLocale: getLocale,
     setLocale: setLocale,
     t: t,
+    applyDocumentStrings: applyDocumentStrings,
   };
 })();
