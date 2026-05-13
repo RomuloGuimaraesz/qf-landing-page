@@ -32,6 +32,8 @@
       googleReviewsChipLabel: "Google",
       googleReviewsAriaLabel: "Ver avaliações no Google (abre em nova aba)",
       googleReviewsSrOnly: "(abre em nova aba)",
+      googleReviewsUrl:
+        "https://www.google.com/search?sca_esv=39f50cfd4d7ec138&sxsrf=ANbL-n4qVSh808bCc7TI_oagC3rnaqV2Dw:1778002402681&kgmid=/g/11n415mv82&q=Qu%C3%A2ntica+Funcional&shem=epsd1,ptotplc,rimspwouoe&shndl=30&source=sh/x/loc/uni/m1/1&kgs=616e0cbd0243a458&utm_source=epsd1,ptotplc,rimspwouoe,sh/x/loc/uni/m1/1#lrd=0x94ce45862d247949:0xd3a2b6f455b84b3a,1,,,,",
       heroTitle:
         "Descubra o que a sua Saúde revela sobre o seu Comportamento",
       heroH1R1a: "Descubra",
@@ -134,6 +136,8 @@
       googleReviewsChipLabel: "Google",
       googleReviewsAriaLabel: "View reviews on Google (opens in a new tab)",
       googleReviewsSrOnly: "(opens in a new tab)",
+      googleReviewsUrl:
+        "https://www.google.com/search?sca_esv=39f50cfd4d7ec138&sxsrf=ANbL-n4qVSh808bCc7TI_oagC3rnaqV2Dw:1778002402681&kgmid=/g/11n415mv82&q=Qu%C3%A2ntica+Funcional&shem=epsd1,ptotplc,rimspwouoe&shndl=30&source=sh/x/loc/uni/m1/1&kgs=616e0cbd0243a458&utm_source=epsd1,ptotplc,rimspwouoe,sh/x/loc/uni/m1/1#lrd=0x94ce45862d247949:0xd3a2b6f455b84b3a,1,,,,",
       heroTitle: "Discover what your health reveals about your behavior",
       heroH1R1a: "Discover",
       heroH1R2: "what your ",
@@ -234,6 +238,8 @@
       googleReviewsAriaLabel:
         "Ver reseñas en Google (se abre en una pestaña nueva)",
       googleReviewsSrOnly: "(se abre en una pestaña nueva)",
+      googleReviewsUrl:
+        "https://www.google.com/search?sca_esv=39f50cfd4d7ec138&sxsrf=ANbL-n4qVSh808bCc7TI_oagC3rnaqV2Dw:1778002402681&kgmid=/g/11n415mv82&q=Qu%C3%A2ntica+Funcional&shem=epsd1,ptotplc,rimspwouoe&shndl=30&source=sh/x/loc/uni/m1/1&kgs=616e0cbd0243a458&utm_source=epsd1,ptotplc,rimspwouoe,sh/x/loc/uni/m1/1#lrd=0x94ce45862d247949:0xd3a2b6f455b84b3a,1,,,,",
       heroTitle: "Descubre lo que tu salud revela sobre tu comportamiento",
       heroH1R1a: "Descubre",
       heroH1R2: "lo que tu ",
@@ -557,6 +563,16 @@
         var key = el.getAttribute("data-i18n-aria-label");
         if (key) {
           el.setAttribute("aria-label", t(key));
+        }
+      }
+    );
+
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-i18n-href]"),
+      function (el) {
+        var hrefKey = el.getAttribute("data-i18n-href");
+        if (hrefKey) {
+          el.setAttribute("href", t(hrefKey));
         }
       }
     );
