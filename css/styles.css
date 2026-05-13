@@ -756,6 +756,8 @@ qf-cta-button {
 
 .how-it-works__title-line {
   display: block;
+  font-weight: 600;
+  font-size: 32px;
 }
 
 .how-it-works__steps {
@@ -842,12 +844,12 @@ qf-cta-button {
 .how-it-works__card-icon {
   position: absolute;
   right: -1.5rem;
-  top: 50%;
+  top: 1.9375rem;
   z-index: 0;
   width: 8.25rem;
   height: auto;
   pointer-events: none;
-  transform: translateY(-50%) rotate(-20deg);
+  transform: rotate(-20deg);
 }
 
 .how-it-works__card-icon-img {
@@ -1253,6 +1255,6 @@ qf-cta-button {
   }
 
   .how-it-works__card-icon {
-    transform: translateY(-50%);
+    transform: none;
   }
 }
