@@ -991,7 +991,7 @@ qf-cta-button {
   margin: 0 0 1.5rem;
   font-family: var(--font-hero);
   font-weight: 600;
-  font-size: 2rem;
+  font-size: 32px;
   line-height: 1.875rem;
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
@@ -1017,9 +1017,6 @@ qf-cta-button {
 
 .faq__item {
   margin: 0;
-  border-radius: 2.25rem;
-  background: #fff;
-  overflow: hidden;
 }
 
 .faq__summary {
@@ -1029,6 +1026,8 @@ qf-cta-button {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.75rem 1.5rem;
+  border-radius: 0;
+  background: #fff;
   cursor: pointer;
   list-style: none;
   font-family: var(--font-hero);
@@ -1037,6 +1036,26 @@ qf-cta-button {
   line-height: 1.25;
   color: var(--color-text);
   -webkit-tap-highlight-color: transparent;
+}
+
+.faq__item:first-child .faq__summary {
+  border-top-left-radius: 2.25rem;
+  border-top-right-radius: 2.25rem;
+}
+
+.faq__item:last-child:not([open]) .faq__summary {
+  border-bottom-left-radius: 2.25rem;
+  border-bottom-right-radius: 2.25rem;
+}
+
+.faq__item:last-child[open] .faq__summary {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.faq__item:last-child[open] .faq__panel {
+  border-bottom-left-radius: 2.25rem;
+  border-bottom-right-radius: 2.25rem;
 }
 
 .faq__summary::-webkit-details-marker {
@@ -1076,6 +1095,8 @@ qf-cta-button {
 
 .faq__panel {
   padding: 0 1.5rem 1rem;
+  border-radius: 0;
+  background: #fff;
   font-size: 0.875rem;
   line-height: 1.45;
   color: var(--color-text-muted);
@@ -1604,8 +1625,8 @@ qf-cta-button {
 
   .faq__title {
     margin-bottom: 2rem;
-    font-size: 4rem;
-    line-height: 1.15;
+    font-size: 32px;
+    line-height: 1.875rem;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
   }
 
