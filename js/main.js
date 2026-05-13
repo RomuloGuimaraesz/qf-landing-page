@@ -254,62 +254,10 @@
     });
   }
 
-  function initMobileTherapistChatTab() {
-    var tab = document.getElementById("mobile-therapist-chat-tab");
-    var section = document.getElementById("how-it-works");
-    if (!tab || !section) {
-      return;
-    }
-
-    var ticking = false;
-
-    /**
-     * Mobile only: show the fixed tab only once #how-it-works intersects the
-     * viewport (user scrolled into the section) or has been scrolled past.
-     * Hidden while the section is still entirely below the fold so it never
-     * covers the hero CTA.
-     */
-    function update() {
-      if (isDesktopNav()) {
-        tab.removeAttribute("hidden");
-        return;
-      }
-      var rect = section.getBoundingClientRect();
-      var vh = window.innerHeight;
-      if (rect.top >= vh) {
-        tab.setAttribute("hidden", "");
-        return;
-      }
-      if (rect.bottom <= 0) {
-        tab.removeAttribute("hidden");
-        return;
-      }
-      tab.removeAttribute("hidden");
-    }
-
-    function onScrollOrResize() {
-      if (ticking) {
-        return;
-      }
-      ticking = true;
-      window.requestAnimationFrame(function () {
-        ticking = false;
-        update();
-      });
-    }
-
-    window.addEventListener("scroll", onScrollOrResize, { passive: true });
-    window.addEventListener("resize", onScrollOrResize);
-    window.addEventListener("orientationchange", onScrollOrResize);
-    window.addEventListener("load", onScrollOrResize);
-    update();
-  }
-
   function init() {
     initLocaleUi();
     initNavDrawer();
     initLangMenu();
-    initMobileTherapistChatTab();
   }
 
   if (document.readyState === "loading") {

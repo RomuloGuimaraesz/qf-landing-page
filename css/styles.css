@@ -734,6 +734,8 @@ qf-cta-button {
 
 .how-it-works {
   position: relative;
+  /* Reserve space so the absolute chat tab (section-local) does not cover the back-to-top control */
+  padding-bottom: 14rem;
 }
 
 .how-it-works__eyebrow {
@@ -903,10 +905,10 @@ qf-cta-button {
 }
 
 .how-it-works__chat-tab {
-  position: fixed;
+  position: absolute;
   right: 0;
-  bottom: 4rem;
-  z-index: 950;
+  bottom: 5rem;
+  z-index: 6;
   box-sizing: border-box;
   display: flex;
   width: 2.75rem;
@@ -919,10 +921,6 @@ qf-cta-button {
   color: #fff;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-}
-
-.how-it-works__chat-tab[hidden] {
-  display: none !important;
 }
 
 .how-it-works__chat-tab:hover {
@@ -1063,6 +1061,10 @@ qf-cta-button {
 
   .how-it-works__chat-tab {
     display: none !important;
+  }
+
+  .how-it-works {
+    padding-bottom: 0;
   }
 
   .section--how-it-works .how-it-works__inner {
