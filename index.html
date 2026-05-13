@@ -917,33 +917,6 @@
                 </details>
               </div>
             </div>
-
-            <a
-              class="testimonials__back-to-top how-it-works__back-to-top"
-              href="#main"
-              data-i18n-aria-label="howItWorksBackToTopAria"
-            >
-              <span class="how-it-works__back-to-top-icon" aria-hidden="true">
-                <svg
-                  class="how-it-works__back-to-top-svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  focusable="false"
-                >
-                  <path
-                    d="M6 14L12 8L18 14"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </span>
-              <span data-i18n="howItWorksBackToTop">Topo</span>
-            </a>
           </div>
         </div>
       </section>
@@ -967,30 +940,174 @@
         </div>
       </section>
       -->
+    </main>
 
-      <section id="contact" class="section section--muted" aria-labelledby="contact-title">
-        <div class="container">
-          <h2 id="contact-title" data-i18n="sectionContact">Contato</h2>
-          <p data-i18n="contactIntro">
-            Envie uma mensagem para agendar sua avaliação.
+    <footer id="contact" class="site-footer site-footer--closing" aria-labelledby="closing-cta-title">
+      <div class="site-footer--closing__inner">
+        <h2 id="closing-cta-title" class="site-footer--closing__title">
+          <span class="site-footer--closing__title-line" data-i18n="closingCtaLine1">Sua íris</span>
+          <span class="site-footer--closing__title-line" data-i18n="closingCtaLine2">tem uma história,</span>
+          <span class="site-footer--closing__title-line" data-i18n="closingCtaLine3">descubra o que</span>
+          <span class="site-footer--closing__title-line" data-i18n="closingCtaLine4">ela revela</span>
+        </h2>
+
+        <div class="site-footer--closing__cta">
+          <qf-cta-button
+            id="closing-cta-assessment"
+            scroll-target="contact"
+            i18n-key="ctaAssessment"
+            label="Fazer Avaliação"
+          ></qf-cta-button>
+        </div>
+
+        <nav class="site-footer--closing__nav" aria-labelledby="closing-footer-nav-label">
+          <p id="closing-footer-nav-label" class="sr-only" data-i18n="closingFooterNavAria">Seções da página</p>
+          <ul class="site-footer--closing__nav-list">
+            <li>
+              <a class="site-footer--closing__nav-link" href="#how-it-works" data-i18n="sectionHowItWorks"
+                >Como Funciona</a
+              >
+            </li>
+            <li>
+              <a class="site-footer--closing__nav-link" href="#testimonials" data-i18n="sectionTestimonials"
+                >Depoimentos</a
+              >
+            </li>
+            <li>
+              <a class="site-footer--closing__nav-link" href="#faq" data-i18n="sectionFaq">FAQ</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="site-footer--closing__card" role="region" data-i18n-aria-label="closingBrandRegionAria">
+          <div class="site-footer--closing__card-head">
+            <img
+              class="site-footer--closing__card-logo"
+              src="assets/images/qf-logo.svg"
+              width="44"
+              height="44"
+              alt=""
+              decoding="async"
+            />
+            <div class="site-footer--closing__card-brand">
+              <span class="site-footer--closing__card-brand-line" data-i18n="navBrandLine1">Quântica</span>
+              <span class="site-footer--closing__card-brand-line" data-i18n="navBrandLine2">Funcional</span>
+            </div>
+          </div>
+          <p class="site-footer--closing__card-copy">
+            <span class="site-footer--closing__card-copy-line" data-i18n="closingBrandTagline"
+              >Quântica Funcional · Terapias Integrativas</span
+            >
+            <span class="site-footer--closing__card-copy-line" data-i18n="closingBrandDisclaimer"
+              >Este serviço não substitui avaliação médica</span
+            >
           </p>
-          <p>
+          <p class="site-footer--closing__card-email">
             <a
-              class="button button--secondary"
+              class="site-footer--closing__email-link"
               href="mailto:hello@example.com"
+              data-i18n-href="contactMailtoHref"
               data-i18n="contactEmail"
               >Enviar e-mail</a
             >
           </p>
+          <ul class="site-footer--closing__social">
+            <li>
+              <a
+                class="site-footer--closing__social-link"
+                href="https://www.instagram.com/"
+                data-i18n-href="closingInstagramUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n-aria-label="closingInstagramAria"
+              >
+                <img
+                  class="site-footer--closing__social-icon"
+                  src="assets/icons/instagram-icon.svg"
+                  width="40"
+                  height="40"
+                  alt=""
+                  decoding="async"
+                />
+              </a>
+            </li>
+            <li>
+              <a
+                class="site-footer--closing__social-link"
+                href="https://www.tiktok.com/"
+                data-i18n-href="closingTiktokUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n-aria-label="closingTiktokAria"
+              >
+                <img
+                  class="site-footer--closing__social-icon"
+                  src="assets/icons/tiktok-icon.svg"
+                  width="40"
+                  height="40"
+                  alt=""
+                  decoding="async"
+                />
+              </a>
+            </li>
+          </ul>
         </div>
-      </section>
-    </main>
 
-    <footer class="site-footer">
-      <div class="container site-footer__inner">
-        <p id="footer-copy" data-i18n="footerCopyright">
-          © 2026 Quântica Funcional. Todos os direitos reservados.
-        </p>
+        <div class="site-footer--closing__legal">
+          <a
+            class="site-footer--closing__legal-link"
+            href="#"
+            data-i18n-href="closingPrivacyUrl"
+            data-i18n="closingPrivacy"
+            >Política de Privacidade</a
+          >
+          <a
+            class="site-footer--closing__legal-link"
+            href="#"
+            data-i18n-href="closingTermsUrl"
+            data-i18n="closingTerms"
+            >Termos de Uso</a
+          >
+        </div>
+
+        <div class="site-footer--closing__copyright">
+          <p class="site-footer--closing__copyright-line">
+            <span data-i18n="footerClosingCopyLine1">© 2026</span>
+          </p>
+          <p class="site-footer--closing__copyright-line" data-i18n="footerClosingCopyLine2">Quântica Funcional</p>
+          <p class="site-footer--closing__copyright-line" data-i18n="footerClosingCopyLine3">
+            Todos os direitos reservados
+          </p>
+        </div>
+
+        <div class="site-footer--closing__bottom">
+          <a
+            class="site-footer--closing__back-to-top"
+            href="#main"
+            data-i18n-aria-label="howItWorksBackToTopAria"
+          >
+            <span class="site-footer--closing__back-to-top-icon" aria-hidden="true">
+              <svg
+                class="site-footer--closing__back-to-top-svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <path
+                  d="M6 14L12 8L18 14"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span data-i18n="howItWorksBackToTop">Topo</span>
+          </a>
+        </div>
       </div>
     </footer>
 

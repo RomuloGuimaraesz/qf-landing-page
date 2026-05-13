@@ -1288,7 +1288,7 @@ qf-cta-button {
 .how-it-works__chat-tab {
   position: fixed;
   right: 0;
-  bottom: 4rem;
+  bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
   z-index: 950;
   box-sizing: border-box;
   display: flex;
@@ -1395,6 +1395,261 @@ qf-cta-button {
   color: var(--color-text-muted);
 }
 
+.site-footer.site-footer--closing {
+  padding: 0;
+  border-top: none;
+  scroll-margin-top: calc(var(--hero-header-h) + 0.5rem);
+  background: linear-gradient(180deg, var(--hiw-gradient-end) 12.744%, #0b4374 100%);
+  color: #fff;
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.site-footer--closing__inner {
+  box-sizing: border-box;
+  max-width: 25.125rem;
+  margin-inline: auto;
+  padding: 3rem 2rem 2rem;
+}
+
+.site-footer--closing__title {
+  margin: 0 0 2.5rem;
+  font-family: var(--font-hero);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 2.8125rem;
+  color: #fff;
+}
+
+.site-footer--closing__title-line {
+  display: block;
+}
+
+.site-footer--closing__cta {
+  margin: 0 0 2.75rem;
+}
+
+.site-footer--closing__nav {
+  margin: 0 0 2.5rem;
+}
+
+.site-footer--closing__nav-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer--closing__nav-list li + li {
+  margin-top: 0.5rem;
+}
+
+.site-footer--closing__nav-link {
+  font-family: var(--font-hero);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.5625rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-footer--closing__nav-link:hover {
+  text-decoration: underline;
+}
+
+.site-footer--closing__nav-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.site-footer--closing__card {
+  margin: 0 0 2.5rem;
+  padding: 1.5rem 1.4375rem 1.25rem;
+  overflow: clip;
+  border-radius: 2.75rem;
+  border: 1px solid #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.25) 100%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.site-footer--closing__card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.site-footer--closing__card-logo {
+  display: block;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.site-footer--closing__card-brand {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.125rem;
+  font-family: var(--font-hero);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #fff;
+}
+
+.site-footer--closing__card-brand-line {
+  display: block;
+}
+
+.site-footer--closing__card-copy {
+  margin: 0 0 1rem;
+  font-family: var(--font-hero);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.5625rem;
+  color: #fff;
+}
+
+.site-footer--closing__card-copy-line {
+  display: block;
+}
+
+.site-footer--closing__card-email {
+  margin: 0 0 1.25rem;
+}
+
+.site-footer--closing__email-link {
+  font-family: var(--font-hero);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.5625rem;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.125rem;
+}
+
+.site-footer--closing__email-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.site-footer--closing__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer--closing__social-link {
+  display: flex;
+  border-radius: 50%;
+  line-height: 0;
+}
+
+.site-footer--closing__social-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.site-footer--closing__social-icon {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.site-footer--closing__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  justify-content: space-between;
+  margin: 0 0 2.5rem;
+  font-family: var(--font-hero);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.5625rem;
+}
+
+.site-footer--closing__legal-link {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.125rem;
+}
+
+.site-footer--closing__legal-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.site-footer--closing__copyright {
+  margin: 0 0 2rem;
+  text-align: center;
+  font-family: var(--font-hero);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.5625rem;
+  color: #fff;
+}
+
+.site-footer--closing__copyright-line {
+  margin: 0;
+}
+
+.site-footer--closing__bottom {
+  display: flex;
+  align-items: flex-start;
+}
+
+.site-footer--closing__back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 8rem;
+  min-height: 4rem;
+  padding: 0.5rem 1.25rem 0.5rem 0.4375rem;
+  box-sizing: border-box;
+  border-radius: 4rem;
+  border: 1px solid #fff;
+  font-family: var(--font-hero);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+  color: #fff;
+  text-decoration: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.site-footer--closing__back-to-top:hover {
+  color: #fff;
+  filter: brightness(1.06);
+}
+
+.site-footer--closing__back-to-top:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 4rem;
+}
+
+.site-footer--closing__back-to-top-icon {
+  display: flex;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.site-footer--closing__back-to-top-svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #fff;
+}
+
 .lang-switcher {
   display: flex;
   flex-wrap: wrap;
@@ -1451,6 +1706,27 @@ qf-cta-button {
 
   .how-it-works__chat-tab {
     display: none !important;
+  }
+
+  .site-footer.site-footer--closing {
+    scroll-margin-top: calc(var(--hero-header-h-desktop) + 0.5rem);
+  }
+
+  .site-footer--closing__inner {
+    max-width: var(--hero-desktop-artboard);
+    padding-inline: var(--hero-desktop-pad-inline);
+    padding-top: 4rem;
+    padding-bottom: 3rem;
+  }
+
+  .site-footer--closing__title {
+    margin-bottom: 3rem;
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    line-height: 1.25;
+  }
+
+  .site-footer--closing__legal {
+    max-width: 28rem;
   }
 
   .section--how-it-works .how-it-works__inner {
@@ -1662,13 +1938,6 @@ qf-cta-button {
     padding: 0 1.5rem 1.25rem;
     font-size: 1rem;
     line-height: 1.5;
-  }
-
-  .section--faq .testimonials__back-to-top {
-    grid-column: 1 / -1;
-    justify-self: start;
-    align-self: start;
-    margin-top: 2.5rem;
   }
 
   .site-header {
