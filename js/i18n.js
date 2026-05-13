@@ -377,6 +377,8 @@
         btn.setAttribute("aria-pressed", code === loc ? "true" : "false");
       }
     );
+
+    document.dispatchEvent(new CustomEvent("qf:i18n-applied"));
   }
 
   window.i18n = {

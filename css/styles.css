@@ -390,6 +390,11 @@ a:hover {
   margin: 0;
 }
 
+qf-cta-button {
+  display: block;
+  width: 100%;
+}
+
 .button {
   display: inline-flex;
   align-items: center;

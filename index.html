@@ -143,23 +143,12 @@
           <p class="hero__lede" data-i18n="heroLede">10 anos de experiência impulsionada com IA</p>
 
           <div class="hero__cta">
-            <button
-              type="button"
+            <qf-cta-button
               id="hero-cta-contact"
-              class="button button--hero-cta"
-              data-scroll-target="contact"
-            >
-              <span class="button--hero-cta__label" data-i18n="ctaAssessment">Fazer Avaliação</span>
-              <span class="button--hero-cta__icon" aria-hidden="true">
-                <img
-                  src="assets/icons/right-chevron-icon.svg"
-                  width="24"
-                  height="24"
-                  alt=""
-                  decoding="async"
-                />
-              </span>
-            </button>
+              scroll-target="contact"
+              i18n-key="ctaAssessment"
+              label="Fazer Avaliação"
+            ></qf-cta-button>
           </div>
         </div>
       </section>
@@ -226,6 +215,7 @@
     </footer>
 
     <script src="js/i18n.js" defer></script>
+    <script src="js/qf-cta-button.js" defer></script>
     <script src="js/main.js" defer></script>
   </body>
 </html>

@@ -104,39 +104,9 @@
     );
   }
 
-  function initHeroCtaScroll() {
-    var btn = document.getElementById("hero-cta-contact");
-    if (!btn) {
-      return;
-    }
-    btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-scroll-target");
-      if (!id) {
-        return;
-      }
-      var el = document.getElementById(id);
-      if (!el) {
-        return;
-      }
-      var reduceMotion =
-        window.matchMedia &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollIntoView({
-        behavior: reduceMotion ? "auto" : "smooth",
-        block: "start",
-      });
-      try {
-        window.history.replaceState(null, "", "#" + id);
-      } catch (e) {
-        /* ignore */
-      }
-    });
-  }
-
   function init() {
     initLocaleUi();
     initNavDrawer();
-    initHeroCtaScroll();
   }
 
   if (document.readyState === "loading") {
