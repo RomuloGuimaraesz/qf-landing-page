@@ -69,32 +69,98 @@
             </li>
           </ul>
         </nav>
-        <a
-          class="site-header__lang-desktop"
-          href="#language"
-          data-i18n-aria-label="navLanguage"
-          aria-label="Idioma"
-        >
-          <img
-            class="site-header__lang-desktop-flag"
-            src="assets/icons/brazil-flag-icon.svg"
-            width="16"
-            height="16"
-            alt=""
-            decoding="async"
-            aria-hidden="true"
-          />
-          <span class="site-header__lang-desktop-code" data-i18n="localeShortBadge">PT</span>
-          <img
-            class="site-header__lang-desktop-chevron"
-            src="assets/icons/down-chevron-icon.svg"
-            width="12"
-            height="12"
-            alt=""
-            decoding="async"
-            aria-hidden="true"
-          />
-        </a>
+        <div class="site-header__lang">
+          <button
+            type="button"
+            id="lang-menu-toggle"
+            class="site-header__lang-trigger"
+            aria-expanded="false"
+            aria-controls="lang-menu-dropdown"
+            aria-haspopup="menu"
+            data-i18n-aria-label="langMenuAriaLabel"
+            aria-label="Abrir menu de idioma"
+          >
+            <img
+              id="lang-menu-trigger-flag"
+              class="site-header__lang-flag"
+              src="assets/icons/brazil-flag-icon.svg"
+              width="16"
+              height="16"
+              alt=""
+              decoding="async"
+              aria-hidden="true"
+            />
+            <span class="site-header__lang-code" data-i18n="localeShortBadge">PT</span>
+            <img
+              class="site-header__lang-chevron"
+              src="assets/icons/down-chevron-icon.svg"
+              width="12"
+              height="12"
+              alt=""
+              decoding="async"
+              aria-hidden="true"
+            />
+          </button>
+          <div
+            id="lang-menu-dropdown"
+            class="site-header__lang-dropdown"
+            role="menu"
+            aria-labelledby="lang-menu-toggle"
+            hidden
+          >
+            <button
+              type="button"
+              role="menuitem"
+              class="site-header__lang-option"
+              data-set-locale="pt-BR"
+            >
+              <img
+                class="site-header__lang-option-flag"
+                src="assets/icons/brazil-flag-icon.svg"
+                width="16"
+                height="16"
+                alt=""
+                decoding="async"
+                aria-hidden="true"
+              />
+              <span data-i18n="langNamePtBr">Português (Brasil)</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              class="site-header__lang-option"
+              data-set-locale="en"
+            >
+              <img
+                class="site-header__lang-option-flag"
+                src="assets/icons/united-states-flag-icon.svg"
+                width="16"
+                height="16"
+                alt=""
+                decoding="async"
+                aria-hidden="true"
+              />
+              <span data-i18n="langNameEn">English</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              class="site-header__lang-option"
+              data-set-locale="es"
+            >
+              <img
+                class="site-header__lang-option-flag"
+                src="assets/icons/spain-flag-icon.svg"
+                width="16"
+                height="16"
+                alt=""
+                decoding="async"
+                aria-hidden="true"
+              />
+              <span data-i18n="langNameEs">Español</span>
+            </button>
+          </div>
+        </div>
         <button
           type="button"
           class="site-header__menu-btn"
@@ -259,13 +325,13 @@
         <div class="container">
           <h2 id="language-title" data-i18n="sectionLanguage">Idioma</h2>
           <div class="lang-switcher" role="group" aria-labelledby="language-title">
-            <button type="button" class="lang-switcher__btn" data-set-locale="pt-BR">
+            <button type="button" class="lang-switcher__btn" data-set-locale="pt-BR" data-i18n="langNamePtBr">
               Português (Brasil)
             </button>
-            <button type="button" class="lang-switcher__btn" data-set-locale="en">
+            <button type="button" class="lang-switcher__btn" data-set-locale="en" data-i18n="langNameEn">
               English
             </button>
-            <button type="button" class="lang-switcher__btn" data-set-locale="es">
+            <button type="button" class="lang-switcher__btn" data-set-locale="es" data-i18n="langNameEs">
               Español
             </button>
           </div>
