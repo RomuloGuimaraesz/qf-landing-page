@@ -760,6 +760,10 @@ qf-cta-button {
   font-size: 32px;
 }
 
+.how-it-works__title [data-i18n="howItWorksTitleLine3"] {
+  margin-bottom: 56px;
+}
+
 .how-it-works__steps {
   list-style: none;
   margin: 0;
