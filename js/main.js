@@ -1,10 +1,81 @@
 (function () {
+  function refreshNavToggleAriaLabel(toggle, open) {
+    if (!toggle || !window.i18n) {
+      return;
+    }
+    var key = open ? "navMenuCloseAriaLabel" : "navMenuToggleAriaLabel";
+    toggle.setAttribute("aria-label", window.i18n.t(key));
+  }
+
+  function setNavOpen(open) {
+    var toggle = document.getElementById("nav-toggle");
+    var panel = document.getElementById("site-nav-panel");
+    if (!toggle || !panel) {
+      return;
+    }
+
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      panel.removeAttribute("hidden");
+      document.body.classList.add("site-nav-open");
+    } else {
+      panel.setAttribute("hidden", "");
+      document.body.classList.remove("site-nav-open");
+    }
+    refreshNavToggleAriaLabel(toggle, open);
+  }
+
+  function initNavDrawer() {
+    var toggle = document.getElementById("nav-toggle");
+    var panel = document.getElementById("site-nav-panel");
+    if (!toggle || !panel) {
+      return;
+    }
+
+    refreshNavToggleAriaLabel(toggle, false);
+
+    toggle.addEventListener("click", function () {
+      var isOpen = toggle.getAttribute("aria-expanded") === "true";
+      if (isOpen) {
+        setNavOpen(false);
+        toggle.focus();
+        return;
+      }
+      setNavOpen(true);
+      var first = panel.querySelector("a[href]");
+      if (first) {
+        first.focus();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setNavOpen(false);
+        toggle.focus();
+      }
+    });
+
+    Array.prototype.forEach.call(panel.querySelectorAll("a[href]"), function (link) {
+      link.addEventListener("click", function () {
+        setNavOpen(false);
+      });
+    });
+  }
+
   function initLocaleUi() {
     if (!window.i18n) {
       return;
     }
 
     window.i18n.applyDocumentStrings();
+
+    var toggle = document.getElementById("nav-toggle");
+    if (toggle) {
+      refreshNavToggleAriaLabel(
+        toggle,
+        toggle.getAttribute("aria-expanded") === "true"
+      );
+    }
 
     Array.prototype.forEach.call(
       document.querySelectorAll("[data-set-locale]"),
@@ -22,14 +93,25 @@
             /* ignore */
           }
           window.i18n.applyDocumentStrings();
+          if (toggle) {
+            refreshNavToggleAriaLabel(
+              toggle,
+              toggle.getAttribute("aria-expanded") === "true"
+            );
+          }
         });
       }
     );
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initLocaleUi);
-  } else {
+  function init() {
     initLocaleUi();
+    initNavDrawer();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
   }
 })();

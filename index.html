@@ -13,6 +13,12 @@
     />
     <title>Quântica Funcional | Mapeamento Físico e Emocional impulsionado com IA</title>
     <link rel="canonical" id="seo-canonical" href="./" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/styles.css" />
     <script id="seo-jsonld" type="application/ld+json">
       {}
@@ -20,11 +26,44 @@
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skipLink">Pular para o conteúdo</a>
-    <header class="site-header">
-      <div class="container site-header__inner">
-        <a class="logo" href="./" data-i18n="brandName">Quântica Funcional</a>
-        <nav class="nav" data-i18n-aria-label="navAriaLabel" aria-label="Navegação principal">
-          <ul class="nav__list">
+    <header class="site-header" id="site-header">
+      <div class="site-header__bar">
+        <a
+          class="site-header__logo-link"
+          href="./"
+          data-i18n-aria-label="brandName"
+          aria-label="Quântica Funcional"
+        >
+          <img
+            class="site-header__logo-img"
+            src="assets/images/qf-logo.svg"
+            width="41"
+            height="42"
+            alt=""
+            decoding="async"
+          />
+        </a>
+        <button
+          type="button"
+          class="site-header__menu-btn"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav-panel"
+          aria-label="Abrir menu"
+        >
+          <img
+            class="site-header__menu-icon"
+            src="assets/icons/hamburguer-menu-icon.svg"
+            width="40"
+            height="40"
+            alt=""
+            decoding="async"
+          />
+        </button>
+      </div>
+      <div class="site-header__panel" id="site-nav-panel" hidden>
+        <nav class="site-header__nav" data-i18n-aria-label="navAriaLabel" aria-label="Navegação principal">
+          <ul class="site-header__nav-list">
             <li>
               <a href="#how-it-works" data-i18n="navHowItWorks">Como Funciona</a>
             </li>
@@ -42,28 +81,82 @@
 
     <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="container hero__inner">
+        <div class="hero__bg" aria-hidden="true">
+          <div class="hero__bg-rot">
+            <img
+              class="hero__bg-img"
+              src="assets/images/hero-eye-bg.png"
+              width="1253"
+              height="836"
+              alt=""
+              decoding="async"
+            />
+          </div>
+        </div>
+        <div class="hero__mask" aria-hidden="true"></div>
+        <div class="hero__content">
           <a
+            class="hero__google-chip"
             href="https://www.google.com/search?sca_esv=39f50cfd4d7ec138&sxsrf=ANbL-n4qVSh808bCc7TI_oagC3rnaqV2Dw:1778002402681&kgmid=/g/11n415mv82&q=Qu%C3%A2ntica+Funcional&shem=epsd1,ptotplc,rimspwouoe&shndl=30&source=sh/x/loc/uni/m1/1&kgs=616e0cbd0243a458&utm_source=epsd1,ptotplc,rimspwouoe,sh/x/loc/uni/m1/1#lrd=0x94ce45862d247949:0xd3a2b6f455b84b3a,1,,,,"
             target="_blank"
             rel="noopener noreferrer"
             data-i18n-aria-label="googleReviewsAriaLabel"
             aria-label="Ver avaliações no Google (abre em nova aba)"
-            ><span data-i18n="googleReviewsLinkText">Ver avaliações Google </span
-            ><span class="sr-only" data-i18n="googleReviewsSrOnly"
-              >(abre em nova aba)</span
-            ></a
           >
-          <h1 id="hero-title" data-i18n="heroTitle">
-            Descubra o que a sua Saúde revela sobre o seu Comportamento
+            <img
+              class="hero__google-stars"
+              src="assets/images/hero-stars.svg"
+              width="64"
+              height="12"
+              alt=""
+              decoding="async"
+            />
+            <span class="hero__google-label" data-i18n="googleReviewsChipLabel">Google</span>
+            <img
+              class="hero__google-chevron"
+              src="assets/icons/right-chevron-icon.svg"
+              width="24"
+              height="24"
+              alt=""
+              decoding="async"
+            />
+            <span class="sr-only" data-i18n="googleReviewsSrOnly">(abre em nova aba)</span>
+          </a>
+
+          <h1 id="hero-title" class="hero__headline">
+            <span class="hero__headline-line">
+              <span class="hero__hl hero__hl--accent" data-i18n="heroH1R1a">Descubra</span>
+            </span>
+            <span class="hero__headline-line">
+              <span class="hero__hl hero__hl--default" data-i18n="heroH1R2">o que a sua</span>
+            </span>
+            <span class="hero__headline-line hero__headline-line--split">
+              <span class="hero__hl hero__hl--accent" data-i18n="heroH1R3a">Saúde</span>
+              <span class="hero__hl hero__hl--default" data-i18n="heroH1R3b">revela</span>
+            </span>
+            <span class="hero__headline-line">
+              <span class="hero__hl hero__hl--default" data-i18n="heroH1R4">sobre o seu</span>
+            </span>
+            <span class="hero__headline-line">
+              <span class="hero__hl hero__hl--accent" data-i18n="heroH1R5a">Comportamento</span>
+            </span>
           </h1>
-          <p class="hero__lede" data-i18n="heroLede">
-            10 anos de experiência impulsionada com IA
-          </p>
+
+          <p class="hero__lede" data-i18n="heroLede">10 anos de experiência impulsionada com IA</p>
+
           <p class="hero__cta">
-            <a class="button button--primary" href="#contact" data-i18n="ctaAssessment"
-              >Fazer Avaliação</a
-            >
+            <a class="button button--hero-cta" href="#contact">
+              <span class="button--hero-cta__label" data-i18n="ctaAssessment">Fazer Avaliação</span>
+              <span class="button--hero-cta__icon" aria-hidden="true">
+                <img
+                  src="assets/icons/right-chevron-icon.svg"
+                  width="24"
+                  height="24"
+                  alt=""
+                  decoding="async"
+                />
+              </span>
+            </a>
           </p>
         </div>
       </section>
