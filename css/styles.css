@@ -1604,12 +1604,20 @@ qf-cta-button {
   }
 
   .faq__inner {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
     max-width: var(--max-width);
     margin-inline: auto;
     padding-inline: var(--hero-desktop-pad-inline);
   }
 
+  .section--faq .sr-only {
+    grid-column: 1 / -1;
+  }
+
   .section--faq .faq__eyebrow {
+    grid-column: 1 / -1;
     margin-bottom: 1.25rem;
     font-weight: 600;
   }
@@ -1623,14 +1631,19 @@ qf-cta-button {
   }
 
   .section--faq .faq__title {
+    grid-column: 1 / -1;
+    align-self: flex-start;
+    max-width: 50rem;
     margin-bottom: 2rem;
-    font-size: 32px;
-    line-height: 1.875rem;
+    font-size: 4rem;
+    line-height: 1.15;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
   }
 
   .faq__shell {
-    max-width: 50rem;
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
   }
 
   .faq__summary {
@@ -1656,6 +1669,7 @@ qf-cta-button {
   }
 
   .section--faq .faq__back-to-top {
+    grid-column: 1 / -1;
     margin-top: 2.5rem;
   }
 
