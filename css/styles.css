@@ -347,6 +347,7 @@ a:hover {
   padding-inline: 2rem;
   padding-top: 0;
   padding-bottom: var(--hero-content-bottom);
+  font-family: var(--font-hero);
 }
 
 .hero a {
@@ -418,6 +419,7 @@ a:hover {
   display: none;
   flex-direction: column;
   gap: 1.125rem;
+  font-family: var(--font-hero);
 }
 
 .hero__headline-dt-row {
@@ -439,7 +441,7 @@ a:hover {
 }
 
 .hero__hl {
-  font-family: inherit;
+  font-family: var(--font-hero);
   font-size: inherit;
   font-style: normal;
   line-height: 1.5625rem;
