@@ -254,10 +254,57 @@
     });
   }
 
+  function initHowItWorksChatPin() {
+    var section = document.getElementById("how-it-works");
+    var tab = section && section.querySelector(".how-it-works__chat-tab");
+    if (!section || !tab) {
+      return;
+    }
+
+    var io = null;
+
+    function setPinned(on) {
+      if (on) {
+        tab.classList.add("how-it-works__chat-tab--pinned");
+        tab.removeAttribute("aria-hidden");
+      } else {
+        tab.classList.remove("how-it-works__chat-tab--pinned");
+        tab.setAttribute("aria-hidden", "true");
+      }
+    }
+
+    function disconnectIo() {
+      if (io) {
+        io.disconnect();
+        io = null;
+      }
+    }
+
+    function connectIo() {
+      disconnectIo();
+      if (isDesktopNav()) {
+        setPinned(false);
+        return;
+      }
+      io = new IntersectionObserver(
+        function (entries) {
+          var e = entries[0];
+          setPinned(!!(e && e.isIntersecting));
+        },
+        { root: null, threshold: 0, rootMargin: "0px" }
+      );
+      io.observe(section);
+    }
+
+    connectIo();
+    window.addEventListener("resize", connectIo);
+  }
+
   function init() {
     initLocaleUi();
     initNavDrawer();
     initLangMenu();
+    initHowItWorksChatPin();
   }
 
   if (document.readyState === "loading") {
