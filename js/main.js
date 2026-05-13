@@ -256,12 +256,13 @@
 
   function initHowItWorksChatPin() {
     var section = document.getElementById("how-it-works");
+    var hero = document.querySelector(".hero");
     var tab = section && section.querySelector(".how-it-works__chat-tab");
-    if (!section || !tab) {
+    if (!section || !tab || !hero) {
       return;
     }
 
-    var io = null;
+    var ticking = false;
 
     function setPinned(on) {
       if (on) {
@@ -273,31 +274,41 @@
       }
     }
 
-    function disconnectIo() {
-      if (io) {
-        io.disconnect();
-        io = null;
-      }
-    }
-
-    function connectIo() {
-      disconnectIo();
+    /**
+     * Show the fixed tab only after the hero has fully left the viewport
+     * (so it never overlaps the hero CTA) and while #how-it-works still
+     * intersects the viewport. IntersectionObserver alone is wrong on tall
+     * windows where the next section peeks in while the hero is still visible.
+     */
+    function evaluate() {
       if (isDesktopNav()) {
         setPinned(false);
         return;
       }
-      io = new IntersectionObserver(
-        function (entries) {
-          var e = entries[0];
-          setPinned(!!(e && e.isIntersecting));
-        },
-        { root: null, threshold: 0, rootMargin: "0px" }
-      );
-      io.observe(section);
+      var hRect = hero.getBoundingClientRect();
+      var sRect = section.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var heroFullyGone = hRect.bottom <= 1;
+      var sectionInView = sRect.top < vh && sRect.bottom > 0;
+      setPinned(heroFullyGone && sectionInView);
     }
 
-    connectIo();
-    window.addEventListener("resize", connectIo);
+    function schedule() {
+      if (ticking) {
+        return;
+      }
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        evaluate();
+      });
+    }
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("orientationchange", schedule);
+    window.addEventListener("load", schedule);
+    evaluate();
   }
 
   function init() {

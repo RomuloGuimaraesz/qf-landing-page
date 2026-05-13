@@ -576,7 +576,7 @@ a:hover {
 }
 
 .hero__chat-bubble {
-  display: none;
+  display: none !important;
 }
 
 .hero__chat-bubble__icon-wrap {
@@ -1213,7 +1213,7 @@ qf-cta-button {
   }
 
   .hero__chat-bubble {
-    display: inline-flex;
+    display: inline-flex !important;
     align-items: center;
     gap: 1rem;
     margin-top: auto;
