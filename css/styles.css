@@ -987,7 +987,7 @@ qf-cta-button {
   display: block;
 }
 
-.faq__title {
+.section--faq .faq__title {
   margin: 0 0 1.5rem;
   font-family: var(--font-hero);
   font-weight: 600;
@@ -1012,7 +1012,6 @@ qf-cta-button {
 .faq__list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
 }
 
 .faq__item {
@@ -1623,7 +1622,7 @@ qf-cta-button {
     content: " ";
   }
 
-  .faq__title {
+  .section--faq .faq__title {
     margin-bottom: 2rem;
     font-size: 32px;
     line-height: 1.875rem;
