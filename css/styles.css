@@ -1288,7 +1288,7 @@ qf-cta-button {
       calc((100vw - min(100vw, var(--hero-desktop-artboard))) / 2 + var(--hero-desktop-pad-inline))
     );
     bottom: 0;
-    z-index: 900;
+    z-index: 1010;
     display: inline-flex !important;
     align-items: center;
     gap: 1rem;
