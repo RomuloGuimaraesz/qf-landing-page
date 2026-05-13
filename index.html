@@ -118,14 +118,21 @@
     <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__bg" aria-hidden="true">
-          <img
-            class="hero__bg-img"
-            src="assets/images/eye-gaze-cueing-bg-image.png"
-            width="1253"
-            height="836"
-            alt=""
-            decoding="async"
-          />
+          <picture class="hero__bg-picture">
+            <source
+              media="(min-width: 64rem)"
+              srcset="assets/images/eye-gaze-cueing-bg-image-desktop.png"
+              type="image/png"
+            />
+            <img
+              class="hero__bg-img"
+              src="assets/images/eye-gaze-cueing-bg-image.png"
+              width="1253"
+              height="836"
+              alt=""
+              decoding="async"
+            />
+          </picture>
         </div>
         <div class="hero__mask" aria-hidden="true"></div>
         <div class="hero__content">
