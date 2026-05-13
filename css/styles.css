@@ -808,20 +808,25 @@ qf-cta-button {
   }
 
   .hero__google-label--desktop {
-    display: inline;
+    display: inline-block;
+    max-width: none;
+    white-space: nowrap;
     color: #fff;
   }
 
   .hero__google-chip {
-    width: 15.9375rem;
-    max-width: 100%;
+    width: auto;
+    min-width: 15.9375rem;
+    max-width: min(100%, 26rem);
     min-height: 2rem;
-    height: 2rem;
+    height: auto;
     margin-top: 6.0625rem;
     margin-bottom: 2.5rem;
-    padding-inline: 0.5rem;
+    padding-inline: 0.75rem 0.625rem;
     border-radius: 2.5rem;
     box-sizing: border-box;
+    flex-wrap: nowrap;
+    align-items: center;
   }
 
   .hero__headline--mobile {
