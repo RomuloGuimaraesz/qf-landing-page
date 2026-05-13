@@ -1720,9 +1720,23 @@ qf-cta-button {
   }
 
   .site-footer--closing__title {
-    margin-bottom: 3rem;
-    font-size: clamp(2rem, 3vw, 2.5rem);
-    line-height: 1.25;
+    max-width: 50rem;
+    margin: 0 0 3.5rem;
+    font-size: 4rem;
+    line-height: 1.05;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .site-footer--closing__title-line {
+    font-size: inherit;
+    line-height: inherit;
+    text-shadow: inherit;
+  }
+
+  .site-footer--closing__cta {
+    max-width: 21.125rem;
+    width: 100%;
+    margin: 0 0 3.5rem;
   }
 
   .site-footer--closing__legal {
