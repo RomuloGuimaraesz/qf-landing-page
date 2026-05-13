@@ -1,4 +1,10 @@
 (function () {
+  var DESKTOP_NAV_MQ = "(min-width: 64rem)";
+
+  function isDesktopNav() {
+    return window.matchMedia && window.matchMedia(DESKTOP_NAV_MQ).matches;
+  }
+
   function refreshNavToggleAriaLabel(toggle, open) {
     if (!toggle || !window.i18n) {
       return;
@@ -7,10 +13,37 @@
     toggle.setAttribute("aria-label", window.i18n.t(key));
   }
 
+  function syncNavForViewport() {
+    var toggle = document.getElementById("nav-toggle");
+    var panel = document.getElementById("site-nav-panel");
+    if (!toggle || !panel) {
+      return;
+    }
+    if (isDesktopNav()) {
+      panel.removeAttribute("hidden");
+      document.body.classList.remove("site-nav-open");
+      toggle.setAttribute("aria-expanded", "false");
+    } else if (toggle.getAttribute("aria-expanded") !== "true") {
+      panel.setAttribute("hidden", "");
+    }
+    refreshNavToggleAriaLabel(
+      toggle,
+      toggle.getAttribute("aria-expanded") === "true"
+    );
+  }
+
   function setNavOpen(open) {
     var toggle = document.getElementById("nav-toggle");
     var panel = document.getElementById("site-nav-panel");
     if (!toggle || !panel) {
+      return;
+    }
+
+    if (isDesktopNav()) {
+      panel.removeAttribute("hidden");
+      document.body.classList.remove("site-nav-open");
+      toggle.setAttribute("aria-expanded", "false");
+      refreshNavToggleAriaLabel(toggle, false);
       return;
     }
 
@@ -32,9 +65,12 @@
       return;
     }
 
-    refreshNavToggleAriaLabel(toggle, false);
+    syncNavForViewport();
 
     toggle.addEventListener("click", function () {
+      if (isDesktopNav()) {
+        return;
+      }
       var isOpen = toggle.getAttribute("aria-expanded") === "true";
       if (isOpen) {
         setNavOpen(false);
@@ -49,6 +85,9 @@
     });
 
     document.addEventListener("keydown", function (e) {
+      if (isDesktopNav()) {
+        return;
+      }
       if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
         setNavOpen(false);
         toggle.focus();
@@ -57,9 +96,14 @@
 
     Array.prototype.forEach.call(panel.querySelectorAll("a[href]"), function (link) {
       link.addEventListener("click", function () {
+        if (isDesktopNav()) {
+          return;
+        }
         setNavOpen(false);
       });
     });
+
+    window.addEventListener("resize", syncNavForViewport);
   }
 
   function initLocaleUi() {
@@ -99,6 +143,7 @@
               toggle.getAttribute("aria-expanded") === "true"
             );
           }
+          syncNavForViewport();
         });
       }
     );

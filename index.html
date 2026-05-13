@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
@@ -28,19 +28,71 @@
     <a class="skip-link" href="#main" data-i18n="skipLink">Pular para o conteúdo</a>
     <header class="site-header" id="site-header">
       <div class="site-header__bar">
-        <a
-          class="site-header__logo-link"
-          href="./"
-          data-i18n-aria-label="brandName"
-          aria-label="Quântica Funcional"
+        <div class="site-header__brand">
+          <a
+            class="site-header__logo-link"
+            href="./"
+            data-i18n-aria-label="brandName"
+            aria-label="Quântica Funcional"
+          >
+            <img
+              class="site-header__logo-img"
+              src="assets/images/qf-logo.svg"
+              width="41"
+              height="42"
+              alt=""
+              decoding="async"
+            />
+          </a>
+          <div class="site-header__wordmark" aria-hidden="true">
+            <span class="site-header__wordmark-line" data-i18n="navBrandLine1">Quântica</span>
+            <span class="site-header__wordmark-line" data-i18n="navBrandLine2">Funcional</span>
+          </div>
+        </div>
+        <nav
+          id="site-nav-panel"
+          class="site-header__nav"
+          data-i18n-aria-label="navAriaLabel"
+          aria-label="Navegação principal"
+          hidden
         >
+          <ul class="site-header__nav-list">
+            <li>
+              <a href="#how-it-works" data-i18n="navHowItWorks">Como Funciona</a>
+            </li>
+            <li>
+              <a href="#testimonials" data-i18n="navTestimonials">Depoimentos</a>
+            </li>
+            <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
+            <li class="site-header__nav-item--lang">
+              <a href="#language" data-i18n="navLanguage">Idioma</a>
+            </li>
+          </ul>
+        </nav>
+        <a
+          class="site-header__lang-desktop"
+          href="#language"
+          data-i18n-aria-label="navLanguage"
+          aria-label="Idioma"
+        >
+          <span class="site-header__lang-desktop-code" data-i18n="localeShortBadge">PT</span>
           <img
-            class="site-header__logo-img"
-            src="assets/images/qf-logo.svg"
-            width="41"
-            height="42"
+            class="site-header__lang-desktop-flag"
+            src="assets/icons/brazil-flag-icon.svg"
+            width="16"
+            height="16"
             alt=""
             decoding="async"
+            aria-hidden="true"
+          />
+          <img
+            class="site-header__lang-desktop-chevron"
+            src="assets/icons/down-chevron-icon.svg"
+            width="12"
+            height="12"
+            alt=""
+            decoding="async"
+            aria-hidden="true"
           />
         </a>
         <button
@@ -60,22 +112,6 @@
             decoding="async"
           />
         </button>
-      </div>
-      <div class="site-header__panel" id="site-nav-panel" hidden>
-        <nav class="site-header__nav" data-i18n-aria-label="navAriaLabel" aria-label="Navegação principal">
-          <ul class="site-header__nav-list">
-            <li>
-              <a href="#how-it-works" data-i18n="navHowItWorks">Como Funciona</a>
-            </li>
-            <li>
-              <a href="#testimonials" data-i18n="navTestimonials">Depoimentos</a>
-            </li>
-            <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
-            <li>
-              <a href="#language" data-i18n="navLanguage">Idioma</a>
-            </li>
-          </ul>
-        </nav>
       </div>
     </header>
 
@@ -109,7 +145,12 @@
               alt=""
               decoding="async"
             />
-            <span class="hero__google-label" data-i18n="googleReviewsChipLabel">Google</span>
+            <span class="hero__google-label hero__google-label--mobile" data-i18n="googleReviewsChipLabel"
+              >Google</span
+            >
+            <span class="hero__google-label hero__google-label--desktop" data-i18n="googleReviewsChipExtended"
+              >5/5 Avaliações no Google</span
+            >
             <img
               class="hero__google-chevron"
               src="assets/icons/right-chevron-icon.svg"
@@ -121,26 +162,53 @@
             <span class="sr-only" data-i18n="googleReviewsSrOnly">(abre em nova aba)</span>
           </a>
 
-          <h1 id="hero-title" class="hero__headline">
-            <span class="hero__headline-line">
-              <span class="hero__hl hero__hl--accent" data-i18n="heroH1R1a">Descubra</span>
+          <h1 id="hero-title" class="hero__title">
+            <span class="sr-only" data-i18n="heroTitle">Descubra o que a sua Saúde revela sobre o seu Comportamento</span>
+            <span class="hero__headline hero__headline--mobile" aria-hidden="true">
+              <span class="hero__headline-line">
+                <span class="hero__hl hero__hl--accent" data-i18n="heroH1R1a">Descubra</span>
+              </span>
+              <span class="hero__headline-line">
+                <span class="hero__hl hero__hl--default" data-i18n="heroH1R2">o que a sua</span>
+              </span>
+              <span class="hero__headline-line hero__headline-line--split">
+                <span class="hero__hl hero__hl--accent" data-i18n="heroH1R3a">Saúde</span>
+                <span class="hero__hl hero__hl--default" data-i18n="heroH1R3b">revela</span>
+              </span>
+              <span class="hero__headline-line">
+                <span class="hero__hl hero__hl--default" data-i18n="heroH1R4">sobre o seu</span>
+              </span>
+              <span class="hero__headline-line">
+                <span class="hero__hl hero__hl--accent" data-i18n="heroH1R5a">Comportamento</span>
+              </span>
             </span>
-            <span class="hero__headline-line">
-              <span class="hero__hl hero__hl--default" data-i18n="heroH1R2">o que a sua</span>
-            </span>
-            <span class="hero__headline-line hero__headline-line--split">
-              <span class="hero__hl hero__hl--accent" data-i18n="heroH1R3a">Saúde</span>
-              <span class="hero__hl hero__hl--default" data-i18n="heroH1R3b">revela</span>
-            </span>
-            <span class="hero__headline-line">
-              <span class="hero__hl hero__hl--default" data-i18n="heroH1R4">sobre o seu</span>
-            </span>
-            <span class="hero__headline-line">
-              <span class="hero__hl hero__hl--accent" data-i18n="heroH1R5a">Comportamento</span>
+            <span class="hero__headline hero__headline--desktop" aria-hidden="true">
+              <span class="hero__headline-dt-row">
+                <span class="hero__hl hero__hl--accent" data-i18n="heroDtR1a">Descubra</span>
+                <span class="hero__hl hero__hl--default" data-i18n="heroDtR1b">o que</span>
+              </span>
+              <span class="hero__headline-dt-row">
+                <span class="hero__hl hero__hl--default" data-i18n="heroDtR2a">a sua</span>
+                <span class="hero__hl hero__hl--accent" data-i18n="heroDtR2b">Saúde</span>
+                <span class="hero__hl hero__hl--default" data-i18n="heroDtR2c">Revela</span>
+              </span>
+              <span class="hero__headline-dt-row">
+                <span class="hero__hl hero__hl--default" data-i18n="heroDtR3a">sobre o seu</span>
+                <span class="hero__hl hero__hl--accent" data-i18n="heroDtR3b">Comportamento</span>
+              </span>
             </span>
           </h1>
 
-          <p class="hero__lede" data-i18n="heroLede">10 anos de experiência impulsionada com IA</p>
+          <p class="hero__lede hero__lede--mobile" data-i18n="heroLede">10 anos de experiência impulsionada com IA</p>
+          <div class="hero__lede hero__lede--desktop" aria-hidden="true">
+            <p class="hero__lede-desktop-line" data-i18n="heroLedeDesktop1">
+              Através de análise Iridológica e práticas integrativas reconhecidas mapeamos seus padrões físicos e
+              emocionais com metodologia de
+            </p>
+            <p class="hero__lede-desktop-line" data-i18n="heroLedeDesktop2">
+              10 anos de experiência impulsionada com Inteligência Artificial
+            </p>
+          </div>
 
           <div class="hero__cta">
             <qf-cta-button
@@ -150,6 +218,15 @@
               label="Fazer Avaliação"
             ></qf-cta-button>
           </div>
+
+          <a
+            class="hero__chat-bubble"
+            href="#contact"
+            data-i18n="chatTherapistCta"
+            data-i18n-aria-label="chatTherapistAriaLabel"
+            aria-label="Fale com o terapeuta — ir para contato"
+            >Fale com o terapeuta</a
+          >
         </div>
       </section>
 
