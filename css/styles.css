@@ -17,7 +17,7 @@
   --hero-fold-height: 724px;
   --hero-content-bottom: 56px;
   --hero-social-from-header: 110px;
-  --hero-headline-row-gap: 10px;
+  --hero-headline-row-gap: 24px;
   --hero-headline-to-lede: 32px;
   --hero-lede-to-cta: 48px;
   --hero-chip-to-headline: 2.5rem;
@@ -176,8 +176,8 @@ a:hover {
 
 .site-header__menu-icon {
   display: block;
-  width: 100%;
-  height: auto;
+  width: auto;
+  height: 12px;
 }
 
 .site-header__panel {
@@ -321,16 +321,15 @@ a:hover {
 .hero__google-label {
   font-family: var(--font-hero);
   font-weight: 500;
-  font-size: 0.875rem;
+  font-size: 14px;
   line-height: 1.5625;
   color: rgba(255, 255, 255, 0.75);
 }
 
 .hero__google-chevron {
   flex: 0 0 auto;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-left: auto;
+  width: 10px;
+  height: 8px;
   filter: brightness(0) invert(1);
 }
 
@@ -380,7 +379,7 @@ a:hover {
   max-width: 21.375rem;
   width: 100%;
   font-family: var(--font-hero);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 1rem;
   line-height: 1.5625;
   color: #fff;
@@ -407,6 +406,9 @@ a:hover {
 
 .button--hero-cta {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   max-width: none;
   min-height: 4rem;
@@ -434,7 +436,9 @@ a:hover {
 }
 
 .button--hero-cta__label {
-  flex: 1;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
   text-align: center;
 }
 
@@ -451,8 +455,8 @@ a:hover {
 }
 
 .button--hero-cta__icon img {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: auto;
+  height: 14px;
   filter: brightness(0) invert(1);
 }
 
